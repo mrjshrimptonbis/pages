@@ -5,15 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Base Stack</title>
 
-  <!-- Tailwind via CDN (no build step) -->
+  <!-- Tailwind via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- React 18 UMD -->
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-
-  <!-- Babel to compile JSX in-browser (works on GitHub Pages) -->
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <!-- React 18 UMD & Babel Standalone -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
 
   <style>
     html, body { height: 100%; margin: 0; }
@@ -22,9 +20,8 @@
 <body>
   <div id="root"></div>
 
-  <script type="text/babel" data-presets="env,react">
+  <script type="text/babel" data-presets="react,env">
     const { useState, useEffect, useRef, useCallback } = React;
-
 
 // --- Icons ---
 const Icons = {
@@ -131,6 +128,7 @@ const SoundEngine = {
     },
 
     playLevelUp() {
+        if (!this.ctx || !this.enabled) return;
         const now = this.ctx.currentTime;
         [0, 0.1, 0.2, 0.4].forEach((t, i) => {
             const notes = [440, 554, 659, 880];
