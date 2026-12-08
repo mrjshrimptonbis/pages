@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shrimpy CS — IBDP Computer Science</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brand-home" role="button" tabindex="0" title="Go to Course Overview">
+      <button id="btn-sidebar-toggle" class="icon-btn mobile-only" title="Toggle Navigation" aria-label="Toggle Navigation">&#9776;</button>
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 18 C14 10, 8 12, 6 18" stroke="#fff7ed" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M25 16 C20 7, 13 6, 9 10" stroke="#fed7aa" stroke-width="2" stroke-linecap="round"/>
+          <path d="M24 19 C39 14, 52 24, 50 38 C48 49, 36 55, 25 51 C21 49, 19 45, 22 42 C25 39, 31 42, 34 39 C38 35, 36 28, 28 28 C23 28, 20 24, 24 19 Z" fill="#fff7ed"/>
+          <path d="M35 19 C38 23, 39 27, 37 31" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M44 26 C45 31, 44 36, 40 39" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M44 41 C41 46, 36 48, 31 48" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M22 44 L11 49 L16 54 L23 49 Z" fill="#fed7aa"/>
+          <path d="M20 42 L11 41 L14 47 L22 45 Z" fill="#ffedd5"/>
+          <circle cx="25.5" cy="22.5" r="2.3" fill="#0f172a"/>
+          <circle cx="24.8" cy="21.8" r="0.8" fill="#ffffff"/>
+          <path d="M29 31 L25 35 M33 34 L30 38" stroke="#fed7aa" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">Shrimpy CS <span class="programme-pill">IBDP Computer Science</span></div>
+        <div class="brand-sub" id="header-unit-label">Course Overview &amp; Assessment</div>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="segmented" role="group" aria-label="Level Filter">
+        <button class="seg-btn active" data-level="ALL">All</button>
+        <button class="seg-btn" data-level="SL">SL</button>
+        <button class="seg-btn" data-level="HL">HL</button>
+      </div>
+
+      <button id="btn-progress-modal" class="pill-btn xp-pill" title="View Shrimpy Rank, Mastery &amp; Export Student Report">
+        <span class="xp-badge" id="global-xp-text">0 XP</span>
+        <span class="progress-ring-text hide-sm" id="global-progress-text">0% Mastery</span>
+        <span class="mini-bar"><span id="global-progress-fill" style="width:0%"></span></span>
+      </button>
+
+      <button id="btn-projector" class="pill-btn" title="Toggle Classroom Projector Mode">
+        <span class="btn-icon">&#128421;</span> <span class="hide-sm">Projector</span>
+      </button>
+
+      <button id="btn-teacher-mode" class="pill-btn teacher-btn" title="Edit Topic Content &amp; Export Updated File">
+        <span class="btn-icon">&#9998;</span> <span class="hide-sm">Teacher Editor</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="studio-layout" id="studio-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-search-wrap">
+        <input type="search" id="topic-search" class="search-input" placeholder="Search topics, terms (e.g. CNN, Explain)..." />
+      </div>
+      <nav id="course-nav" class="course-nav" aria-label="Shrimpy CS Navigation"></nav>
+    </aside>
+
+    <main class="main-stage" id="main-stage"></main>
+
+    <aside class="explainer-panel" id="explainer-panel"></aside>
+  </div>
+
+  <!-- TEACHER EDITOR DRAWER -->
+  <div class="modal-backdrop hidden" id="editor-backdrop"></div>
+  <aside class="editor-drawer hidden" id="editor-drawer" aria-label="Teacher Content Editor">
+    <div class="editor-header">
+      <div>
+        <h2>Teacher Content Editor</h2>
+        <p class="muted-sm">Edit topic text, toggle tabs, customize exam questions, then export your updated unit file.</p>
+      </div>
+      <button class="icon-btn" id="btn-close-editor" aria-label="Close Editor">&times;</button>
+    </div>
+    <div class="editor-body" id="editor-body"></div>
+    <div class="editor-footer">
+      <button class="btn btn-secondary" id="btn-editor-reset">Revert Unsaved</button>
+      <button class="btn btn-primary" id="btn-editor-apply">Apply Live Preview</button>
+      <button class="btn btn-accent" id="btn-editor-export">&#11015; Export content/a4.js</button>
+    </div>
+  </aside>
+
+  <!-- PROGRESS & SHRIMP RANK MODAL -->
+  <div class="modal-backdrop hidden" id="progress-backdrop"></div>
+  <div class="modal-card hidden" id="progress-modal" role="dialog" aria-modal="true" aria-labelledby="progress-modal-title">
+    <div class="modal-header">
+      <h2 id="progress-modal-title">Shrimpy Rank, Mastery &amp; Progress Report</h2>
+      <button class="icon-btn" id="btn-close-progress" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body" id="progress-modal-body"></div>
+    <div class="modal-footer">
+      <div id="reset-confirm-zone">
+        <button class="btn btn-danger-ghost" id="btn-ask-reset">Reset Local Progress</button>
+      </div>
+      <div class="modal-footer-right">
+        <button class="btn btn-secondary" id="btn-export-report">&#128424; Print / Save Student Report</button>
+        <button class="btn btn-primary" id="btn-done-progress">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    window.IBCS_UNITS = {};
+    window.IBCS_SIMS = {};
+    window.IBCS_GAMES = {};
+  </script>
+  <script src="content/syllabus-map.js"></script>
+  <script src="content/command-terms.js"></script>
+  <script src="content/a4.js"></script>
+  <script src="sims/sims-a4.js"></script>
+  <script src="games/games-a4.js"></script>
+  <script src="engine/widgets.js"></script>
+  <script src="engine/pages.js"></script>
+  <script src="engine/editor.js"></script>
+  <script src="engine/app.js"></script>
+</body>
+</html>
