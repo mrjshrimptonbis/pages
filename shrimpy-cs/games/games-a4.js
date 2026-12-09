@@ -15,6 +15,8 @@
       // ==================== GAME 1: PARADIGM DASH (UPGRADED) ====================
       {
         id: "paradigm-dash",
+        scoreKey: "a4_paradigm_dash",
+        shortName: "Paradigm Dash",
         name: "Paradigm Dash (60s Blitz)",
         badge: "Speed Blitz",
         desc: "Classify real-world ML scenarios into Supervised, Unsupervised, Reinforcement, or Transfer Learning before the countdown bar empties! Press keys 1–4 for arcade speed.",
@@ -177,6 +179,9 @@
       // ==================== GAME 2: BOUNDARY SLICER — DRAW THE CLASSIFIER ====================
       {
         id: "boundary-slicer",
+        scoreKey: "a4_boundary_slicer",
+        shortName: "Boundary Slicer",
+        maxScore: 500,
         name: "Boundary Slicer (Draw!)",
         badge: "Canvas Lab",
         desc: "Click and drag directly on the canvas to slice a glowing Decision Boundary separating Coral Shrimp from Teal Crabs — then test your boundary on hidden unseen test stars!",
@@ -679,6 +684,9 @@
       // ==================== GAME 3: THRESHOLD TRIAGE — LIVE CONFUSION MATRIX CONSOLE ====================
       {
         id: "threshold-triage",
+        scoreKey: "a4_threshold_triage",
+        shortName: "Threshold Triage",
+        maxScore: 500,
         name: "Threshold Triage Console",
         badge: "Interactive Tuning",
         desc: "Drag the glowing AI Decision Threshold directly on the live Confidence Spectrum to watch TP, FP, TN, and FN flip in real time and satisfy 5 real-world AI safety missions!",

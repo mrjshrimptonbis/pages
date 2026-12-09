@@ -636,6 +636,64 @@ body.projector-mode .main-stage { padding: 28px 44px; font-size: 1.06rem; }
 .vocab-term { font-weight: 700; font-size: 13px; color: var(--primary); }
 .vocab-def { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
 
+/* PYTHON | JAVA EXPLAINER CODE SWITCHER */
+.code-compare-card {
+  border: 1px solid var(--border-strong); border-radius: 10px;
+  overflow: hidden; background: var(--bg); margin-bottom: 10px;
+}
+.code-compare-card:last-child { margin-bottom: 0; }
+.code-compare-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+  padding: 7px 10px; background: var(--surface-alt); border-bottom: 1px solid var(--border);
+}
+.code-compare-title {
+  font-size: 12px; font-weight: 800; color: var(--text);
+}
+.code-compare-actions {
+  display: flex; align-items: center; gap: 5px;
+}
+.code-lang-tabs {
+  display: inline-flex; background: var(--border); padding: 2px; border-radius: 7px; gap: 2px;
+}
+.code-lang-btn {
+  border: none; background: transparent; color: var(--text-muted);
+  padding: 3px 8px; border-radius: 5px; font-size: 11px; font-weight: 800; cursor: pointer;
+}
+.code-lang-btn.active {
+  background: var(--primary); color: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.15);
+}
+.code-copy-btn {
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-muted);
+  padding: 3px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.code-copy-btn:hover { border-color: var(--primary); color: var(--primary); }
+.code-compare-pre {
+  margin: 0; padding: 10px 11px; background: #0f172a; color: #e2e8f0;
+  font-family: var(--font-mono); font-size: 11.8px; line-height: 1.5;
+  overflow-x: auto; white-space: pre; tab-size: 2;
+}
+.code-compare-note {
+  padding: 8px 10px; font-size: 12px; color: #134e4a;
+  background: var(--accent-soft); border-top: 1px solid var(--accent-border);
+}
+
+/* SIMULATION FALLBACK PLACEHOLDER */
+.sim-placeholder {
+  text-align: center; padding: 28px 20px; border: 1.5px dashed var(--border-strong);
+  border-radius: 10px; background: var(--surface-alt); color: var(--text-muted);
+}
+.sim-placeholder-icon { font-size: 32px; margin-bottom: 6px; }
+.sim-placeholder h4 { margin: 0 0 6px; font-size: 15px; color: var(--text); }
+.sim-placeholder p { margin: 0 auto; max-width: 52ch; font-size: 13px; }
+.sim-placeholder code {
+  background: var(--surface); border: 1px solid var(--border); padding: 1px 6px;
+  border-radius: 5px; font-family: var(--font-mono); font-size: 12px; color: var(--primary);
+}
+.progress-unit-row td {
+  background: var(--surface-alt); font-weight: 800; font-size: 12px;
+  text-transform: uppercase; letter-spacing: 0.04em; color: var(--primary);
+}
+
 /* OVERVIEW & BLUEPRINT */
 .weight-bar {
   display: flex; height: 28px; border-radius: 10px; overflow: hidden;

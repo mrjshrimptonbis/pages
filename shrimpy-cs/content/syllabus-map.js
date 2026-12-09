@@ -360,7 +360,7 @@ window.IBCS_SYLLABUS = {
           "code": "B3",
           "title": "Object-Oriented Programming",
           "hours": "SL 7h / HL 23h",
-          "status": "blueprint",
+          "status": "live",
           "guidingQuestion": "Is object-oriented programming (OOP) an appropriate paradigm for solving complex problems?",
           "plannedSubtopics": [
             {
@@ -375,7 +375,8 @@ window.IBCS_SYLLABUS = {
           "plannedLabs": [
             "Class-to-Object Heap Visualizer",
             "Inheritance & Polymorphism Sandbox"
-          ]
+          ],
+          "hasGames": true
         },
         {
           "id": "B4",

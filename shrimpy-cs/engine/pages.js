@@ -16,6 +16,19 @@
   P.renderCourseOverview = function (stage, app) {
     const syl = window.IBCS_SYLLABUS;
     const asmt = syl.assessment;
+    const liveUnits = app.getLiveUnits ? app.getLiveUnits() : Object.values(window.IBCS_UNITS || {});
+    const liveArcades = app.getLiveArcades ? app.getLiveArcades() : [];
+
+    const unitCtas = liveUnits.map(u => {
+      const label = liveUnits.length === 1
+        ? `&#129504; Dive into Unit ${esc(u.code)} (Live)`
+        : `&#129504; Unit ${esc(u.code)}: ${esc(u.title)}`;
+      return `<button class="btn btn-primary" data-jump-unit="${esc(u.unitId)}">${label}</button>`;
+    }).join("");
+
+    const arcadeCtas = liveArcades.map(a =>
+      `<button class="btn btn-accent" data-jump-arcade="${esc(a.unitId)}">&#127918; ${esc(a.code)} Games Arcade</button>`
+    ).join("");
 
     stage.innerHTML = `
       <div class="shrimpy-banner">
@@ -26,8 +39,8 @@
             <p style="margin:0;color:var(--text-muted);font-size:14.5px;">${esc(syl.brand.tagline)} Interactive labs, audited IB exam practice, Python sandboxes, and playable unit arcades.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-primary" id="ov-jump-a4">&#129504; Dive into Unit A4 (Live)</button>
-            <button class="btn btn-accent" id="ov-jump-arcade">&#127918; A4 Games Arcade</button>
+            ${unitCtas}
+            ${arcadeCtas}
             <button class="btn btn-secondary" id="ov-jump-ct">&#127919; Command Terms Dojo</button>
           </div>
         </div>
@@ -78,16 +91,19 @@
         ${syl.themes.map(th => `
           <div style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--text-light);margin:10px 0 8px;">${esc(th.title)}</div>
           <div class="blueprint-grid" style="margin-bottom:14px;">
-            ${th.units.map(u => `
-              <div class="blueprint-card" style="cursor:pointer;border-color:${u.status === "live" ? "var(--primary)" : "var(--border)"};" data-open-unit="${u.id}">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                  <span class="topic-code-pill" style="background:${u.status === "live" ? "var(--primary)" : "var(--ocean)"};">${esc(u.code)}</span>
-                  <span class="unit-status-badge ${u.status === "live" ? "status-live" : "status-blueprint"}">${u.status === "live" ? "LIVE" : "ROADMAP"}</span>
-                </div>
-                <div style="font-weight:800;font-size:14.5px;margin-bottom:3px;">${esc(u.title)}</div>
-                <div style="font-size:12px;color:var(--text-light);margin-bottom:6px;">${esc(u.hours)}</div>
-                <div style="font-size:12.5px;color:var(--text-muted);">${esc(u.guidingQuestion)}</div>
-              </div>`).join("")}
+            ${th.units.map(u => {
+              const live = app.isUnitLive ? app.isUnitLive(u.id) : !!(window.IBCS_UNITS && window.IBCS_UNITS[u.id]);
+              return `
+                <div class="blueprint-card" style="cursor:pointer;border-color:${live ? "var(--primary)" : "var(--border)"};" data-open-unit="${esc(u.id)}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                    <span class="topic-code-pill" style="background:${live ? "var(--primary)" : "var(--ocean)"};">${esc(u.code)}</span>
+                    <span class="unit-status-badge ${live ? "status-live" : "status-blueprint"}">${live ? "LIVE" : "ROADMAP"}</span>
+                  </div>
+                  <div style="font-weight:800;font-size:14.5px;margin-bottom:3px;">${esc(u.title)}</div>
+                  <div style="font-size:12px;color:var(--text-light);margin-bottom:6px;">${esc(u.hours)}</div>
+                  <div style="font-size:12.5px;color:var(--text-muted);">${esc(u.guidingQuestion)}</div>
+                </div>`;
+            }).join("")}
           </div>`).join("")}
       </div>
 
@@ -102,12 +118,19 @@
         </table>
       </div>`;
 
-    stage.querySelector("#ov-jump-a4").onclick = () => app.openTopic("A4", "A4.1.1");
-    stage.querySelector("#ov-jump-arcade").onclick = () => app.openArcade("A4");
+    stage.querySelectorAll("[data-jump-unit]").forEach(btn => btn.onclick = () => {
+      const uid = btn.dataset.jumpUnit;
+      const unit = window.IBCS_UNITS && window.IBCS_UNITS[uid];
+      if (unit && unit.topics && unit.topics.length) app.openTopic(uid, unit.topics[0].id);
+    });
+    stage.querySelectorAll("[data-jump-arcade]").forEach(btn => btn.onclick = () => {
+      app.openArcade(btn.dataset.jumpArcade);
+    });
     stage.querySelector("#ov-jump-ct").onclick = () => app.openCommandTerms();
     stage.querySelectorAll("[data-open-unit]").forEach(el => el.onclick = () => {
       const uid = el.dataset.openUnit;
-      if (uid === "A4") app.openTopic("A4", "A4.1.1");
+      const unit = window.IBCS_UNITS && window.IBCS_UNITS[uid];
+      if (unit && unit.topics && unit.topics.length) app.openTopic(uid, unit.topics[0].id);
       else app.openBlueprint(uid);
     });
   };

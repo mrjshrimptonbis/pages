@@ -81,7 +81,7 @@
     <div class="editor-footer">
       <button class="btn btn-secondary" id="btn-editor-reset">Revert Unsaved</button>
       <button class="btn btn-primary" id="btn-editor-apply">Apply Live Preview</button>
-      <button class="btn btn-accent" id="btn-editor-export">&#11015; Export content/a4.js</button>
+      <button class="btn btn-accent" id="btn-editor-export">&#11015; Export Unit File</button>
     </div>
   </aside>
 
@@ -113,9 +113,25 @@
   </script>
   <script src="content/syllabus-map.js"></script>
   <script src="content/command-terms.js"></script>
+
+  <!-- =======================================================================
+       UNIT DROP-IN PLUG-IN ZONE
+       Drop in any new unit's content, sims, and/or games files below.
+       Shrimpy CS auto-detects loaded units (window.IBCS_UNITS) and arcades
+       (window.IBCS_GAMES) across the Sidebar, Course Overview, Progress Modal,
+       Printable Report, and Teacher Editor—no engine edits required!
+       ======================================================================= -->
+  <!-- Unit A4: Machine Learning -->
   <script src="content/a4.js"></script>
   <script src="sims/sims-a4.js"></script>
   <script src="games/games-a4.js"></script>
+
+  <!-- Unit B3: Object-Oriented Programming -->
+  <script src="content/b3.js"></script>
+  <script src="sims/sims-b3.js"></script>
+  <script src="games/games-b3.js"></script>
+  <!-- ===================== END UNIT DROP-IN PLUG-IN ZONE =================== -->
+
   <script src="engine/widgets.js"></script>
   <script src="engine/pages.js"></script>
   <script src="engine/editor.js"></script>
