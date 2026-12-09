@@ -56,6 +56,9 @@
     return out || formatInlineText(raw);
   }
 
+  W.formatInlineText = formatInlineText;
+  W.formatRichText = formatRichText;
+
   function formatBoldPrompt(text) {
     return formatRichText(text);
   }
@@ -75,6 +78,15 @@
     }).join("\n");
   }
 
+  const FLOWCHART_SHAPES = {
+    terminator: `<svg viewBox="0 0 180 64" width="160" height="56" style="display:block;margin:0 auto 10px;" aria-label="Rounded pill terminator shape"><rect x="14" y="10" width="152" height="44" rx="22" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/></svg>`,
+    process:    `<svg viewBox="0 0 180 64" width="160" height="56" style="display:block;margin:0 auto 10px;" aria-label="Rectangle process shape"><rect x="18" y="10" width="144" height="44" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/></svg>`,
+    decision:   `<svg viewBox="0 0 180 84" width="160" height="72" style="display:block;margin:0 auto 10px;" aria-label="Diamond decision shape"><polygon points="90,6 168,42 90,78 12,42" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/></svg>`,
+    io:         `<svg viewBox="0 0 180 64" width="160" height="56" style="display:block;margin:0 auto 10px;" aria-label="Parallelogram input/output shape"><polygon points="34,10 168,10 146,54 12,54" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/></svg>`,
+    connector:  `<svg viewBox="0 0 80 64" width="76" height="56" style="display:block;margin:0 auto 10px;" aria-label="Circle connector shape"><circle cx="40" cy="32" r="22" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/></svg>`,
+    flowline:   `<svg viewBox="0 0 180 48" width="160" height="42" style="display:block;margin:0 auto 10px;" aria-label="Directed arrow flowline"><defs><marker id="fc-sh-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L10 5 L0 9 z" fill="#ea580c"/></marker></defs><line x1="20" y1="24" x2="154" y2="24" stroke="#ea580c" stroke-width="3" marker-end="url(#fc-sh-arr)"/></svg>`
+  };
+
   // ---- 1. FLASHCARDS ----
   W.renderFlashcards = function (container, cards, onComplete) {
     if (!cards || !cards.length) return;
@@ -89,7 +101,7 @@
           <div class="fc-stage">
             <div class="fc-card ${flipped ? "flipped" : ""}" id="fc-box" role="button" tabindex="0" aria-pressed="${flipped ? "true" : "false"}">
               <div class="fc-side-tag">${flipped ? "Answer / Concept" : "Prompt / Term"} (${idx + 1} of ${cards.length})</div>
-              <div class="fc-main">${esc(flipped ? c.back : c.front)}</div>
+              <div class="fc-main">${!flipped && c.shape && FLOWCHART_SHAPES[c.shape] ? FLOWCHART_SHAPES[c.shape] : ""}${formatInlineText(flipped ? c.back : c.front)}</div>
               <div class="fc-hint">Click card to flip &#8635;</div>
             </div>
           </div>
@@ -134,7 +146,7 @@
       const usedSet = new Set(filled.filter(Boolean));
       const htmlParts = [];
       cloze.segments.forEach((seg, i) => {
-        htmlParts.push(esc(seg));
+        htmlParts.push(formatInlineText(seg));
         if (i < cloze.answers.length) {
           const val = filled[i];
           let cls = "cloze-blank";
@@ -147,7 +159,7 @@
       container.innerHTML = `
         <div class="card">
           <h3><span>&#9997; Fill-in-the-Blanks</span> <span class="badge badge-sl">Active Recall</span></h3>
-          <p class="muted-sm" style="margin-bottom:10px;">${esc(cloze.prompt)} Click a word from the bank, then click a blank.</p>
+          <p class="muted-sm" style="margin-bottom:10px;">${formatInlineText(cloze.prompt)} Click a word from the bank, then click a blank.</p>
           <div class="word-bank">
             ${shuffledBank.map(w => `<button class="word-chip ${selectedWord === w ? "selected" : ""} ${usedSet.has(w) ? "used" : ""}" data-w="${esc(w)}">${esc(w)}</button>`).join("")}
           </div>
@@ -187,11 +199,11 @@
       container.innerHTML = `
         <div class="card">
           <h3><span>&#128290; Algorithm Step Sequencer</span> <span class="badge badge-hl">Ordering</span></h3>
-          <p class="muted-sm" style="margin-bottom:10px;">${esc(seq.prompt)}</p>
+          <p class="muted-sm" style="margin-bottom:10px;">${formatInlineText(seq.prompt)}</p>
           <div class="seq-list">
             ${items.map((it, i) => `
               <div class="seq-row ${checked ? (it.correctIdx === i ? "correct" : "wrong") : ""}">
-                <div style="display:flex;align-items:center;gap:10px;"><span class="seq-num">${i + 1}</span><span>${esc(it.text)}</span></div>
+                <div style="display:flex;align-items:center;gap:10px;"><span class="seq-num">${i + 1}</span><span>${formatInlineText(it.text)}</span></div>
                 <div style="display:flex;gap:4px;flex-shrink:0;">
                   <button class="btn btn-sm btn-secondary" data-up="${i}" ${i === 0 ? "disabled" : ""}>&#9650;</button>
                   <button class="btn btn-sm btn-secondary" data-dn="${i}" ${i === items.length - 1 ? "disabled" : ""}>&#9660;</button>
@@ -227,14 +239,14 @@
       container.innerHTML = `
         <div class="card">
           <h3><span>&#128194; Sort It! Categorizer</span> <span class="badge badge-coral">${idx} / ${deck.length} Sorted</span></h3>
-          <p class="muted-sm" style="margin-bottom:10px;">${esc(sortIt.prompt)}</p>
-          ${!done ? `<div class="sort-card-pill">Current Card: ${esc(deck[idx].text)}</div>` : `<div style="padding:10px 12px;border-radius:9px;background:var(--success-soft);color:#166534;font-weight:700;margin-bottom:8px;">&#127881; All cards sorted cleanly!</div>`}
-          ${fb ? `<div style="font-size:12.5px;font-weight:700;margin-bottom:8px;color:${fb.startsWith("Nice") ? "var(--success)" : "var(--danger)"};">${esc(fb)}</div>` : ""}
+          <p class="muted-sm" style="margin-bottom:10px;">${formatInlineText(sortIt.prompt)}</p>
+          ${!done ? `<div class="sort-card-pill">Current Card: ${formatInlineText(deck[idx].text)}</div>` : `<div style="padding:10px 12px;border-radius:9px;background:var(--success-soft);color:#166534;font-weight:700;margin-bottom:8px;">&#127881; All cards sorted cleanly!</div>`}
+          ${fb ? `<div style="font-size:12.5px;font-weight:700;margin-bottom:8px;color:${fb.startsWith("Nice") ? "var(--success)" : "var(--danger)"};">${formatInlineText(fb)}</div>` : ""}
           <div class="sort-buckets">
             ${sortIt.buckets.map(b => `
               <div class="sort-bucket" data-bkt="${esc(b)}">
                 <div class="sort-bucket-title">${esc(b)} ${!done ? "&#8595;" : ""}</div>
-                ${placed[b].map(t => `<div class="sort-placed">&#10003; ${esc(t)}</div>`).join("")}
+                ${placed[b].map(t => `<div class="sort-placed">&#10003; ${formatInlineText(t)}</div>`).join("")}
               </div>`).join("")}
           </div>
         </div>`;
@@ -271,12 +283,12 @@
             const ok = ans !== null && ans === m.isTrue;
             return `
               <div class="myth-card" style="border-color:${ans === null ? "var(--border)" : ok ? "var(--success)" : "var(--danger)"};">
-                <div style="font-weight:700;font-size:13.5px;margin-bottom:8px;">"${esc(m.statement)}"</div>
+                <div style="font-weight:700;font-size:13.5px;margin-bottom:8px;">"${formatInlineText(m.statement)}"</div>
                 <div style="display:flex;gap:8px;margin-bottom:${ans !== null ? "8px" : "0"};">
                   <button class="btn btn-sm ${ans === true ? "btn-primary" : "btn-secondary"}" data-mi="${i}" data-val="true">True</button>
                   <button class="btn btn-sm ${ans === false ? "btn-primary" : "btn-secondary"}" data-mi="${i}" data-val="false">False (Myth)</button>
                 </div>
-                ${ans !== null ? `<div style="font-size:12.5px;color:${ok ? "#166534" : "var(--danger)"};font-weight:600;">${esc(m.feedback)}</div>` : ""}
+                ${ans !== null ? `<div style="font-size:12.5px;color:${ok ? "#166534" : "var(--danger)"};font-weight:600;">${formatInlineText(m.feedback)}</div>` : ""}
               </div>`;
           }).join("")}
         </div>`;
@@ -304,10 +316,10 @@
           <p class="muted-sm" style="margin-bottom:10px;">Select a term on the left, then click its matching definition on the right.</p>
           <div class="match-grid">
             <div class="match-col">
-              ${lefts.map(l => `<button class="match-item ${matched.has(l.id) ? "matched" : selL === l.id ? "selected" : ""}" data-l="${l.id}" ${matched.has(l.id) ? "disabled" : ""}>${esc(l.text)}</button>`).join("")}
+              ${lefts.map(l => `<button class="match-item ${matched.has(l.id) ? "matched" : selL === l.id ? "selected" : ""}" data-l="${l.id}" ${matched.has(l.id) ? "disabled" : ""}>${formatInlineText(l.text)}</button>`).join("")}
             </div>
             <div class="match-col">
-              ${rights.map(r => `<button class="match-item ${matched.has(r.id) ? "matched" : wrongR === r.id ? "wrong-flash" : ""}" data-r="${r.id}" ${matched.has(r.id) ? "disabled" : ""}>${esc(r.text)}</button>`).join("")}
+              ${rights.map(r => `<button class="match-item ${matched.has(r.id) ? "matched" : wrongR === r.id ? "wrong-flash" : ""}" data-r="${r.id}" ${matched.has(r.id) ? "disabled" : ""}>${formatInlineText(r.text)}</button>`).join("")}
             </div>
           </div>
         </div>`;
@@ -339,16 +351,16 @@
           <h3><span>&#10067; ${esc(titleOverride || "Quick Concept Check")}</span> <span class="badge badge-sl">${right} / ${items.length} Correct</span></h3>
           ${items.map((item, qi) => `
             <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border);">
-              <div style="font-weight:700;font-size:14px;margin-bottom:8px;">Q${qi + 1}. ${esc(item.q)}</div>
+              <div style="font-weight:700;font-size:14px;margin-bottom:8px;">Q${qi + 1}. ${formatInlineText(item.q)}</div>
               ${item.options.map((opt, oi) => {
                 let cls = "qa-option";
                 if (picks[qi] !== null) {
                   if (oi === item.answerIndex) cls += " correct";
                   else if (oi === picks[qi]) cls += " wrong";
                 }
-                return `<button class="${cls}" data-qi="${qi}" data-oi="${oi}">${esc(opt)}</button>`;
+                return `<button class="${cls}" data-qi="${qi}" data-oi="${oi}">${formatInlineText(opt)}</button>`;
               }).join("")}
-              ${picks[qi] !== null ? `<div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;"><strong>Explanation:</strong> ${esc(item.explanation)}</div>` : ""}
+              ${picks[qi] !== null ? `<div style="font-size:12.5px;color:var(--text-muted);margin-top:4px;"><strong>Explanation:</strong> ${formatInlineText(item.explanation)}</div>` : ""}
             </div>`).join("")}
         </div>`;
       container.querySelectorAll("[data-qi]").forEach(b => b.onclick = () => {
@@ -382,7 +394,7 @@
             <div style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--text-light);margin-bottom:4px;">Simulated Console Output</div>
             <div class="terminal-out">${esc(lab.output)}</div>` : ""}
           <div class="intuition-box">
-            <strong>&#128640; Shrimpy Coding Challenge:</strong> ${esc(lab.challenge)}
+            <strong>&#128640; Shrimpy Coding Challenge:</strong> ${formatInlineText(lab.challenge)}
           </div>
         </div>`;
       container.querySelector("#py-copy").onclick = () => {
@@ -457,7 +469,7 @@
               if (oi === q.answerIndex) cls += " correct";
               else if (oi === d.pick) cls += " wrong";
             } else if (oi === d.pick) cls += " selected-multi";
-            return `<button class="${cls}" data-ao="${oi}">${esc(opt)}</button>`;
+            return `<button class="${cls}" data-ao="${oi}">${formatInlineText(opt)}</button>`;
           }).join("")}
           <div style="margin-top:10px;display:flex;gap:8px;align-items:center;">
             <button class="btn btn-primary" id="ex-sub" ${d.pick === null ? "disabled" : ""}>Check Answer</button>
@@ -481,7 +493,7 @@
               if (isRight) cls += " correct";
               else if (chosen) cls += " wrong";
             } else if (chosen) cls += " selected-multi";
-            return `<button class="${cls}" data-am="${oi}">${chosen ? "&#9745; " : "&#9744; "}${esc(opt)}</button>`;
+            return `<button class="${cls}" data-am="${oi}">${chosen ? "&#9745; " : "&#9744; "}${formatInlineText(opt)}</button>`;
           }).join("")}
           <div style="margin-top:10px;display:flex;gap:8px;align-items:center;">
             <button class="btn btn-primary" id="ex-msub" ${d.multi.size === 0 ? "disabled" : ""}>Check Selections</button>
@@ -508,7 +520,7 @@
         const ok = d.checked && !isNaN(parsed) && Math.abs(parsed - q.expected) <= (q.tolerance || 0.02);
         work.innerHTML = `
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
-            <input type="text" class="exam-input" id="ex-num" placeholder="Enter numeric answer (e.g. ${q.expected})" value="${esc(d.numVal)}" />
+            <input type="text" class="exam-input" id="ex-num" placeholder="Enter numeric answer..." value="${esc(d.numVal)}" />
             <button class="btn btn-primary" id="ex-nsub">Auto-Mark</button>
           </div>
           ${d.checked ? `
@@ -541,7 +553,7 @@
               ${q.rubric.map((r, ri) => `
                 <label class="rubric-item">
                   <input type="checkbox" data-rk="${ri}" ${d.ticks.has(ri) ? "checked" : ""}/>
-                  <span>${esc(r)}</span>
+                  <span>${formatInlineText(r)}</span>
                 </label>`).join("")}
               <div style="margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
                 <strong>Self-Assessed Score: ${Math.min(q.marks, Math.round((d.ticks.size / q.rubric.length) * q.marks))} / ${q.marks}</strong>

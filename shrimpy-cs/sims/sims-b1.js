@@ -303,199 +303,249 @@
 
 // ==================== B1.1.4: INTERACTIVE FLOWCHART STEPPER + VISUAL FLOWCHART ====================
   S["B1.1.4"] = function (mount) {
-    // Each flowchart uses clean SVG geometry with explicit flowlines, True/False branch labels,
-    // loop-back paths, and Connector nodes so logic flow is spacious and unmistakable.
+    // Collision-free top-down SVG flowcharts with dedicated loop-back gutter,
+    // Start/End terminators, circular Connector, interactive branch input toggle,
+    // and synchronized Live Trace Table.
     const flowcharts = {
       passCount: {
         label: "Pass Count Loop",
-        summary: "Counts how many scores in [45, 72, 60, 38] are at least 50.",
-        svgWidth: 740,
-        svgHeight: 370,
+        summary: "Counts how many scores in [45, 72, 60] are at least 50.",
+        svgWidth: 660,
+        svgHeight: 584,
+        columns: ["Step", "i", "score", "score >= 50?", "count", "output"],
         nodes: [
-          { id: "start", kind: "term", x: 30,  y: 34,  w: 165, h: 48, label: "Start\npassed=0, i=0" },
-          { id: "loopQ", kind: "dec",  x: 245, y: 24,  w: 150, h: 68, label: "i < 4?" },
-          { id: "passQ", kind: "dec",  x: 455, y: 24,  w: 165, h: 68, label: "scores[i] >= 50?" },
-          { id: "incP",  kind: "proc", x: 455, y: 148, w: 165, h: 52, label: "passed = passed + 1" },
-          { id: "connA", kind: "conn", x: 320, y: 256, w: 54,  h: 40, label: "A" },
-          { id: "incI",  kind: "proc", x: 110, y: 250, w: 150, h: 52, label: "i = i + 1" },
-          { id: "out",   kind: "io",   x: 245, y: 148, w: 150, h: 52, label: "Output passed" },
-          { id: "end",   kind: "term", x: 45,  y: 150, w: 120, h: 48, label: "End" }
+          { id: "start", kind: "term", x: 185, y: 16,  w: 150, h: 40, lines: ["Start"] },
+          { id: "init",  kind: "proc", x: 150, y: 80,  w: 220, h: 48, lines: ["scores = [45, 72, 60]", "count = 0, i = 0"] },
+          { id: "loop",  kind: "dec",  x: 165, y: 158, w: 190, h: 74, lines: ["i < 3 ?"] },
+          { id: "check", kind: "dec",  x: 165, y: 264, w: 190, h: 74, lines: ["scores[i] >= 50 ?"] },
+          { id: "incC",  kind: "proc", x: 430, y: 277, w: 180, h: 48, lines: ["count = count + 1"] },
+          { id: "connA", kind: "conn", x: 242, y: 374, w: 36,  h: 36, lines: ["A"] },
+          { id: "incI",  kind: "proc", x: 175, y: 440, w: 170, h: 44, lines: ["i = i + 1"] },
+          { id: "out",   kind: "io",   x: 428, y: 171, w: 184, h: 48, lines: ["Output count"] },
+          { id: "end",   kind: "term", x: 445, y: 256, w: 150, h: 40, lines: ["End"] }
         ],
         edges: [
-          { from: [195, 58], to: [245, 58], lbl: "" },
-          { from: [395, 58], to: [455, 58], lbl: "True" },
-          { from: [320, 92], to: [320, 148], lbl: "False" },
-          { from: [537, 92], to: [537, 148], lbl: "True" },
-          { from: [620, 58], to: [665, 58], lbl: "False" },
-          { segs: [[665, 58], [665, 276], [374, 276]], lbl: "" },
-          { segs: [[537, 200], [537, 276], [374, 276]], lbl: "" },
-          { from: [320, 276], to: [260, 276], lbl: "A" },
-          { segs: [[185, 250], [185, 118], [320, 118], [320, 92]], lbl: "" },
-          { from: [245, 174], to: [165, 174], lbl: "" }
+          { id: "e-st-in",  pts: [[260,56],[260,80]] },
+          { id: "e-in-lp",  pts: [[260,128],[260,158]] },
+          { id: "e-lp-ck",  pts: [[260,232],[260,264]], label: "True",  lx: 282, ly: 251 },
+          { id: "e-lp-out", pts: [[355,195],[428,195]], label: "False", lx: 391, ly: 186 },
+          { id: "e-out-en", pts: [[520,219],[520,256]] },
+          { id: "e-ck-ic",  pts: [[355,301],[430,301]], label: "True",  lx: 392, ly: 292 },
+          { id: "e-ck-ca",  pts: [[260,338],[260,374]], label: "False", lx: 284, ly: 358 },
+          { id: "e-ic-ca",  pts: [[520,325],[520,392],[278,392]] },
+          { id: "e-ca-ii",  pts: [[260,410],[260,440]] },
+          { id: "e-ii-lp",  pts: [[260,484],[260,524],[82,524],[82,195],[165,195]], label: "Loop back", lx: 118, ly: 540 }
         ],
         steps: [
-          { nodeId: "start", sym: "Start / End", action: "Initialize passed = 0, i = 0, and scores = [45, 72, 60, 38].", vars: { passed: 0, i: 0 }, out: "(none yet)" },
-          { nodeId: "loopQ", sym: "Decision", action: "Check loop condition i < 4: 0 < 4 is True -> follow True branch to score check.", vars: { passed: 0, i: 0 }, out: "(none yet)" },
-          { nodeId: "passQ", sym: "Decision", action: "Check scores[0] >= 50: 45 >= 50 is False -> skip increment and route via False path.", vars: { passed: 0, i: 0 }, out: "(none yet)" },
-          { nodeId: "connA", sym: "Connector", action: "Enter Connector A, then advance loop index i to 1 and loop back to i < 4.", vars: { passed: 0, i: 1 }, out: "(none yet)" },
-          { nodeId: "passQ", sym: "Decision", action: "On i = 1, scores[1] is 72: 72 >= 50 is True -> take True branch down to Process.", vars: { passed: 0, i: 1 }, out: "(none yet)" },
-          { nodeId: "incP",  sym: "Process", action: "Execute Process box: passed increases from 0 to 1, then joins via Connector A.", vars: { passed: 1, i: 1 }, out: "(none yet)" },
-          { nodeId: "connA", sym: "Connector", action: "Remaining items: scores[2]=60 (>=50 -> passed=2); scores[3]=38 (<50); loop ends when i reaches 4.", vars: { passed: 2, i: 4 }, out: "(none yet)" },
-          { nodeId: "out",   sym: "Input / Output", action: "i < 4 is now False -> Output passed (2) and reach End.", vars: { passed: 2, i: 4 }, out: "2" }
+          { node: "start", edge: null,      note: "Program begins at the Start terminator.", row: ["1", "—", "—", "—", "—", "—"] },
+          { node: "init",  edge: "e-st-in", note: "Initialize scores = [45, 72, 60], count = 0, and index i = 0.", row: ["2", "0", "—", "—", "0", "—"] },
+          { node: "loop",  edge: "e-in-lp", note: "Check loop condition: is i < 3 (0 < 3)? True — enter iteration 1.", row: ["3", "0", "45", "—", "0", "—"] },
+          { node: "check", edge: "e-lp-ck", note: "Check branch: is scores[0] >= 50 (45 >= 50)? False — follow False path to Connector A.", row: ["4", "0", "45", "False", "0", "—"] },
+          { node: "connA", edge: "e-ck-ca", note: "Connector A merges the True and False paths before updating i.", row: ["5", "0", "45", "False", "0", "—"] },
+          { node: "incI",  edge: "e-ca-ii", note: "Increment index: i becomes 1. Follow left gutter loop-back arrow to condition.", row: ["6", "1", "45", "—", "0", "—"] },
+          { node: "loop",  edge: "e-ii-lp", note: "Check loop condition: is i < 3 (1 < 3)? True — enter iteration 2.", row: ["7", "1", "72", "—", "0", "—"] },
+          { node: "check", edge: "e-lp-ck", note: "Check branch: is scores[1] >= 50 (72 >= 50)? True — branch right to increment count.", row: ["8", "1", "72", "True", "0", "—"] },
+          { node: "incC",  edge: "e-ck-ic", note: "Increment count: count becomes 1.", row: ["9", "1", "72", "True", "1", "—"] },
+          { node: "connA", edge: "e-ic-ca", note: "Rejoin central spine via Connector A.", row: ["10", "1", "72", "True", "1", "—"] },
+          { node: "incI",  edge: "e-ca-ii", note: "Increment index: i becomes 2. Loop back via left gutter.", row: ["11", "2", "72", "—", "1", "—"] },
+          { node: "loop",  edge: "e-ii-lp", note: "Check loop condition: is i < 3 (2 < 3)? True — enter iteration 3.", row: ["12", "2", "60", "—", "1", "—"] },
+          { node: "check", edge: "e-lp-ck", note: "Check branch: is scores[2] >= 50 (60 >= 50)? True — branch right to increment count.", row: ["13", "2", "60", "True", "1", "—"] },
+          { node: "incC",  edge: "e-ck-ic", note: "Increment count: count becomes 2.", row: ["14", "2", "60", "True", "2", "—"] },
+          { node: "connA", edge: "e-ic-ca", note: "Rejoin central spine via Connector A.", row: ["15", "2", "60", "True", "2", "—"] },
+          { node: "incI",  edge: "e-ca-ii", note: "Increment index: i becomes 3. Loop back to test termination.", row: ["16", "3", "60", "—", "2", "—"] },
+          { node: "loop",  edge: "e-ii-lp", note: "Check loop condition: is i < 3 (3 < 3)? False — exit loop to Output.", row: ["17", "3", "—", "—", "2", "—"] },
+          { node: "out",   edge: "e-lp-out",note: "Parallelogram I/O outputs final value: count = 2.", row: ["18", "3", "—", "—", "2", "2"] },
+          { node: "end",   edge: "e-out-en",note: "Execution finishes at the End terminator.", row: ["19", "3", "—", "—", "2", "2"] }
         ]
       },
       discount: {
-        label: "Discount & Loyalty Branch",
-        summary: "Applies a $15 discount if order >= $60, otherwise $5, then outputs final total.",
-        svgWidth: 740,
-        svgHeight: 280,
+        label: "Discount Branch",
+        summary: "Applies a 10% discount when total >= 50, otherwise keeps total unchanged.",
+        svgWidth: 620,
+        svgHeight: 510,
+        hasInputToggle: true,
+        columns: ["Step", "total", "total >= 50?", "final", "output"],
         nodes: [
-          { id: "start", kind: "term", x: 28,  y: 44,  w: 155, h: 48, label: "Start\ntotal = 75" },
-          { id: "cond",  kind: "dec",  x: 235, y: 32,  w: 165, h: 72, label: "total >= 60?" },
-          { id: "high",  kind: "proc", x: 465, y: 22,  w: 220, h: 48, label: "total = total - 15" },
-          { id: "low",   kind: "proc", x: 465, y: 118, w: 220, h: 48, label: "total = total - 5" },
-          { id: "connB", kind: "conn", x: 548, y: 196, w: 54,  h: 40, label: "B" },
-          { id: "out",   kind: "io",   x: 242, y: 192, w: 155, h: 48, label: "Output total" },
-          { id: "end",   kind: "term", x: 45,  y: 192, w: 120, h: 48, label: "End" }
+          { id: "start", kind: "term", x: 235, y: 16,  w: 150, h: 40, lines: ["Start"] },
+          { id: "inp",   kind: "io",   x: 215, y: 78,  w: 190, h: 46, lines: ["Input total"] },
+          { id: "dec",   kind: "dec",  x: 215, y: 150, w: 190, h: 74, lines: ["total >= 50 ?"] },
+          { id: "yes",   kind: "proc", x: 65,  y: 256, w: 190, h: 48, lines: ["final = total * 0.9"] },
+          { id: "no",    kind: "proc", x: 365, y: 256, w: 190, h: 48, lines: ["final = total"] },
+          { id: "connB", kind: "conn", x: 292, y: 334, w: 36,  h: 36, lines: ["B"] },
+          { id: "out",   kind: "io",   x: 215, y: 394, w: 190, h: 46, lines: ["Output final"] },
+          { id: "end",   kind: "term", x: 235, y: 458, w: 150, h: 40, lines: ["End"] }
         ],
         edges: [
-          { from: [183, 68], to: [235, 68], lbl: "" },
-          { from: [400, 68], to: [465, 46], lbl: "True" },
-          { segs: [[317, 104], [317, 142], [465, 142]], lbl: "False" },
-          { segs: [[685, 46], [705, 46], [705, 216], [602, 216]], lbl: "" },
-          { segs: [[575, 166], [575, 196]], lbl: "" },
-          { from: [548, 216], to: [397, 216], lbl: "B" },
-          { from: [242, 216], to: [165, 216], lbl: "" }
+          { id: "e-st-in",  pts: [[310,56],[310,78]] },
+          { id: "e-in-dc",  pts: [[310,124],[310,150]] },
+          { id: "e-dc-yes", pts: [[215,187],[160,187],[160,256]], label: "True",  lx: 140, ly: 178 },
+          { id: "e-dc-no",  pts: [[405,187],[460,187],[460,256]], label: "False", lx: 478, ly: 178 },
+          { id: "e-yes-cb", pts: [[160,304],[160,352],[292,352]] },
+          { id: "e-no-cb",  pts: [[460,304],[460,352],[328,352]] },
+          { id: "e-cb-out", pts: [[310,370],[310,394]] },
+          { id: "e-out-en", pts: [[310,440],[310,458]] }
         ],
-        steps: [
-          { nodeId: "start", sym: "Start / End", action: "Start algorithm with initial order total = 75.", vars: { total: 75 }, out: "(none yet)" },
-          { nodeId: "cond",  sym: "Decision", action: "Test decision total >= 60: 75 >= 60 is True -> follow True branch.", vars: { total: 75 }, out: "(none yet)" },
-          { nodeId: "high",  sym: "Process", action: "Run high-order discount process: total = 75 - 15 = 60.", vars: { total: 60 }, out: "(none yet)" },
-          { nodeId: "connB", sym: "Connector", action: "Route through Connector B to merge both discount paths cleanly.", vars: { total: 60 }, out: "(none yet)" },
-          { id: "out",   sym: "Input / Output", action: "Output final total (60) via Input/Output symbol and reach End.", vars: { total: 60 }, out: "60" }
-        ]
+        runs: {
+          high: {
+            label: "total = 75 (True branch)",
+            steps: [
+              { node: "start", edge: null,      note: "Start execution of the Discount Branch algorithm.", row: ["1", "—", "—", "—", "—"] },
+              { node: "inp",   edge: "e-st-in", note: "Read user input: total = 75.", row: ["2", "75", "—", "—", "—"] },
+              { node: "dec",   edge: "e-in-dc", note: "Evaluate condition: is 75 >= 50? True — take the left True branch.", row: ["3", "75", "True", "—", "—"] },
+              { node: "yes",   edge: "e-dc-yes",note: "Apply 10% discount: final = 75 * 0.9 = 67.5.", row: ["4", "75", "True", "67.5", "—"] },
+              { node: "connB", edge: "e-yes-cb",note: "Connector B merges both mutually exclusive branches into one exit flow.", row: ["5", "75", "True", "67.5", "—"] },
+              { node: "out",   edge: "e-cb-out",note: "Output final price: 67.5.", row: ["6", "75", "True", "67.5", "67.5"] },
+              { node: "end",   edge: "e-out-en",note: "Program reaches the End terminator.", row: ["7", "75", "True", "67.5", "67.5"] }
+            ]
+          },
+          low: {
+            label: "total = 40 (False branch)",
+            steps: [
+              { node: "start", edge: null,      note: "Start execution of the Discount Branch algorithm.", row: ["1", "—", "—", "—", "—"] },
+              { node: "inp",   edge: "e-st-in", note: "Read user input: total = 40.", row: ["2", "40", "—", "—", "—"] },
+              { node: "dec",   edge: "e-in-dc", note: "Evaluate condition: is 40 >= 50? False — take the right False branch.", row: ["3", "40", "False", "—", "—"] },
+              { node: "no",    edge: "e-dc-no", note: "No discount applied: final = 40.", row: ["4", "40", "False", "40", "—"] },
+              { node: "connB", edge: "e-no-cb", note: "Connector B merges both branches back onto the central spine.", row: ["5", "40", "False", "40", "—"] },
+              { node: "out",   edge: "e-cb-out",note: "Output final price: 40.", row: ["6", "40", "False", "40", "40"] },
+              { node: "end",   edge: "e-out-en",note: "Program reaches the End terminator.", row: ["7", "40", "False", "40", "40"] }
+            ]
+          }
+        }
       }
     };
 
-    function renderSvgNode(n, active) {
-      const stroke = active ? "#ea580c" : "#475569";
-      const fill = active ? "#fff7ed" : "#ffffff";
-      const sw = active ? "2.8" : "1.8";
-      const lines = n.label.split("\n");
-      const textStartY = n.y + n.h / 2 - ((lines.length - 1) * 8);
+    let activeKey = "passCount";
+    let branchInput = "high";
+    let stepIdx = 0;
 
+    function getSteps(fc) {
+      return fc.hasInputToggle ? fc.runs[branchInput].steps : fc.steps;
+    }
+
+    function drawNode(n, isActive, isVisited) {
+      const fill = isActive ? "#fff7ed" : isVisited ? "#f0fdfa" : "#ffffff";
+      const stroke = isActive ? "#ea580c" : isVisited ? "#0d9488" : "#64748b";
+      const sw = isActive ? 3 : 2;
+      const cx = n.x + n.w / 2;
+      const cy = n.y + n.h / 2;
       let shape = "";
       if (n.kind === "term") {
         shape = `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${n.h / 2}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+      } else if (n.kind === "proc") {
+        shape = `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
       } else if (n.kind === "dec") {
-        const cx = n.x + n.w / 2, cy = n.y + n.h / 2;
         const pts = `${cx},${n.y} ${n.x + n.w},${cy} ${cx},${n.y + n.h} ${n.x},${cy}`;
         shape = `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
       } else if (n.kind === "io") {
-        const skew = 12;
-        const pts = `${n.x + skew},${n.y} ${n.x + n.w},${n.y} ${n.x + n.w - skew},${n.y + n.h} ${n.x},${n.y + n.h}`;
+        const sk = 14;
+        const pts = `${n.x + sk},${n.y} ${n.x + n.w},${n.y} ${n.x + n.w - sk},${n.y + n.h} ${n.x},${n.y + n.h}`;
         shape = `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
       } else if (n.kind === "conn") {
-        const cx = n.x + n.w / 2, cy = n.y + n.h / 2, r = Math.min(n.w, n.h) / 2;
-        shape = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
-      } else {
-        shape = `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+        shape = `<circle cx="${cx}" cy="${cy}" r="${n.w / 2}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
       }
-
-      const tspans = lines.map((ln, i) =>
-        `<tspan x="${n.x + n.w / 2}" dy="${i === 0 ? 0 : 16}">${esc(ln)}</tspan>`
+      const lineH = 15;
+      const startY = cy - ((n.lines.length - 1) * lineH) / 2 + 4;
+      const texts = n.lines.map((line, idx) =>
+        `<text x="${cx}" y="${startY + idx * lineH}" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="${n.kind === "conn" ? 13 : 12}" font-weight="${isActive || n.kind === "term" || n.kind === "conn" ? 700 : 600}" fill="${isActive ? "#9a3412" : "#0f172a"}">${line}</text>`
       ).join("");
-
-      return `
-        <g>
-          ${shape}
-          <text x="${n.x + n.w / 2}" y="${textStartY}" text-anchor="middle" dominant-baseline="central"
-                font-family="var(--font-sans, sans-serif)" font-size="12" font-weight="700" fill="#0f172a">
-            ${tspans}
-          </text>
-        </g>`;
+      return `<g>${shape}${texts}</g>`;
     }
 
-    function renderSvgEdge(e) {
-      const pts = e.segs ? e.segs : [e.from, e.to];
-      const d = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p[0]} ${p[1]}`).join(" ");
-      const mid = pts[Math.floor(pts.length / 2)];
-      const lx = pts.length === 2 ? (pts[0][0] + pts[1][0]) / 2 : mid[0] + 8;
-      const ly = pts.length === 2 ? (pts[0][1] + pts[1][1]) / 2 - 6 : mid[1] - 6;
-      const lbl = e.lbl
-        ? `<text x="${lx}" y="${ly}" font-family="var(--font-sans, sans-serif)" font-size="11" font-weight="800" fill="#c2410c">${esc(e.lbl)}</text>`
-        : "";
-      return `<path d="${d}" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#fc-arrow)"/>${lbl}`;
+    function drawEdge(e, isActive) {
+      const d = e.pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p[0]} ${p[1]}`).join(" ");
+      const stroke = isActive ? "#ea580c" : "#64748b";
+      const sw = isActive ? 2.8 : 1.8;
+      const marker = isActive ? "url(#fc-arr-act)" : "url(#fc-arr)";
+      let lbl = "";
+      if (e.label) {
+        const bg = e.label === "True" ? "#dcfce7" : e.label === "False" ? "#fee2e2" : "#e0f2fe";
+        const tc = e.label === "True" ? "#166534" : e.label === "False" ? "#991b1b" : "#0369a1";
+        const rw = e.label.length * 7 + 12;
+        lbl = `<rect x="${e.lx - rw / 2}" y="${e.ly - 11}" width="${rw}" height="18" rx="4" fill="${bg}" stroke="${tc}" stroke-opacity="0.25"/>
+               <text x="${e.lx}" y="${e.ly + 2}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="${tc}">${e.label}</text>`;
+      }
+      return `<g><path d="${d}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" marker-end="${marker}"/>${lbl}</g>`;
     }
-
-    let fKey = "passCount";
-    let stepIdx = 0;
 
     function render() {
-      const fc = flowcharts[fKey];
-      const st = fc.steps[stepIdx];
+      const fc = flowcharts[activeKey];
+      const steps = getSteps(fc);
+      const cur = steps[stepIdx];
+      const visitedNodes = new Set(steps.slice(0, stepIdx).map(s => s.node));
 
-      const svgMarkup = `
-        <svg viewBox="0 0 ${fc.svgWidth} ${fc.svgHeight}" style="width:100%;max-width:740px;height:auto;display:block;margin:0 auto;">
+      const svg = `
+        <svg viewBox="0 0 ${fc.svgWidth} ${fc.svgHeight}" style="width:100%;max-width:${fc.svgWidth}px;height:auto;display:block;margin:0 auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;">
           <defs>
-            <marker id="fc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+            <marker id="fc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#64748b"/>
+            </marker>
+            <marker id="fc-arr-act" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0 1 L10 5 L0 9 z" fill="#ea580c"/>
             </marker>
           </defs>
-          ${fc.edges.map(renderSvgEdge).join("")}
-          ${fc.nodes.map(n => renderSvgNode(n, n.id === st.nodeId)).join("")}
+          ${fc.edges.map(e => drawEdge(e, cur.edge === e.id)).join("")}
+          ${fc.nodes.map(n => drawNode(n, cur.node === n.id, visitedNodes.has(n.id))).join("")}
         </svg>`;
 
+      const traceRows = steps.slice(0, stepIdx + 1).map((s, i) => `
+        <tr style="${i === stepIdx ? "background:#fff7ed;font-weight:700;color:#9a3412;" : ""}">
+          ${s.row.map(c => `<td style="padding:6px 10px;border-bottom:1px solid #e2e8f0;text-align:center;font-family:ui-monospace,monospace;font-size:12.5px;">${c}</td>`).join("")}
+        </tr>`).join("");
+
       mount.innerHTML = `
-        <div class="sim-stage">
-          <div class="sim-controls">
-            <div class="control-group">
-              <span>Flowchart:</span>
-              <button class="btn btn-sm ${fKey === "passCount" ? "btn-primary" : "btn-secondary"}" data-fc="passCount">Pass Count Loop</button>
-              <button class="btn btn-sm ${fKey === "discount" ? "btn-primary" : "btn-secondary"}" data-fc="discount">Discount Branch</button>
-            </div>
-            <div class="control-group" style="margin-left:auto;">
-              <button class="btn btn-sm btn-secondary" id="fc-prev" ${stepIdx === 0 ? "disabled" : ""}>&larr; Back</button>
-              <button class="btn btn-sm btn-primary" id="fc-next" ${stepIdx >= fc.steps.length - 1 ? "disabled" : ""}>Step &rarr;</button>
-              <button class="btn btn-sm btn-secondary" id="fc-rst">Reset</button>
-            </div>
-          </div>
-
-          <div class="card" style="margin-bottom:12px;background:#f8fafc;padding:12px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-              <span style="font-size:12px;font-weight:800;text-transform:uppercase;color:var(--text-light);">${esc(fc.label)}</span>
-              <span class="muted-sm">${esc(fc.summary)}</span>
-            </div>
-            ${svgMarkup}
-          </div>
-
-          <div class="card" style="margin-bottom:12px;background:#ffffff;">
-            <h3>
-              <span>Step ${stepIdx + 1} of ${fc.steps.length}</span>
-              <span class="badge badge-coral">Active Symbol: ${esc(st.sym)}</span>
-            </h3>
-            <p style="margin:0;font-size:14px;">${esc(st.action)}</p>
-          </div>
-
-          <div class="metric-grid">
-            ${Object.keys(st.vars).map(k => `
-              <div class="metric-box">
-                <div class="metric-label">Var: ${esc(k)}</div>
-                <div class="metric-value">${esc(st.vars[k])}</div>
-              </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            ${Object.entries(flowcharts).map(([k, f]) => `
+              <button class="btn ${k === activeKey ? "btn-primary" : "btn-outline"}" data-fc="${k}">${f.label}</button>
             `).join("")}
-            <div class="metric-box">
-              <div class="metric-label">Output</div>
-              <div class="metric-value">${esc(st.out)}</div>
+          </div>
+          ${fc.hasInputToggle ? `
+            <div style="display:flex;gap:6px;align-items:center;">
+              <span style="font-size:12.5px;font-weight:600;color:#475569;">Test Input:</span>
+              <button class="btn ${branchInput === "high" ? "btn-teal" : "btn-outline"}" style="padding:5px 10px;font-size:12.5px;" data-bi="high">total = 75</button>
+              <button class="btn ${branchInput === "low" ? "btn-teal" : "btn-outline"}" style="padding:5px 10px;font-size:12.5px;" data-bi="low">total = 40</button>
+            </div>` : ""}
+        </div>
+
+        <p style="font-size:13.5px;color:#475569;margin:0 0 12px;">${fc.summary}</p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
+          <button class="btn btn-outline" id="fc-prev" ${stepIdx === 0 ? "disabled" : ""}>&larr; Prev Step</button>
+          <button class="btn btn-primary" id="fc-next" ${stepIdx === steps.length - 1 ? "disabled" : ""}>Next Step &rarr;</button>
+          <button class="btn btn-outline" id="fc-rst">Reset</button>
+          <span class="badge badge-coral">Step ${stepIdx + 1} / ${steps.length}</span>
+        </div>
+
+        <div style="padding:10px 14px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:13.5px;margin-bottom:14px;">
+          <strong>Active Step:</strong> ${cur.note}
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;align-items:start;">
+          <div>${svg}</div>
+          <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
+            <div style="background:#0f172a;color:#f8fafc;padding:9px 14px;font-size:13px;font-weight:700;">Live Trace Table</div>
+            <div style="overflow-x:auto;max-height:460px;overflow-y:auto;">
+              <table style="width:100%;border-collapse:collapse;">
+                <thead>
+                  <tr style="background:#f1f5f9;">
+                    ${fc.columns.map(col => `<th style="padding:7px 10px;border-bottom:2px solid #cbd5e1;font-size:12px;text-align:center;color:#334155;">${col}</th>`).join("")}
+                  </tr>
+                </thead>
+                <tbody>${traceRows}</tbody>
+              </table>
             </div>
           </div>
-        </div>`;
+        </div>
+      `;
 
-      mount.querySelectorAll("[data-fc]").forEach(b => {
-        b.onclick = () => { fKey = b.dataset.fc; stepIdx = 0; render(); };
+      mount.querySelectorAll("[data-fc]").forEach(btn => {
+        btn.onclick = () => { activeKey = btn.dataset.fc; stepIdx = 0; render(); };
+      });
+      mount.querySelectorAll("[data-bi]").forEach(btn => {
+        btn.onclick = () => { branchInput = btn.dataset.bi; stepIdx = 0; render(); };
       });
       mount.querySelector("#fc-prev").onclick = () => { if (stepIdx > 0) { stepIdx--; render(); } };
-      mount.querySelector("#fc-next").onclick = () => { if (stepIdx < fc.steps.length - 1) { stepIdx++; render(); } };
+      mount.querySelector("#fc-next").onclick = () => { if (stepIdx < steps.length - 1) { stepIdx++; render(); } };
       mount.querySelector("#fc-rst").onclick = () => { stepIdx = 0; render(); };
     }
 

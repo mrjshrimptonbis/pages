@@ -19,7 +19,7 @@ window.IBCS_UNITS['A4'] = {
         "examPractice": true
       },
       "disabledReasons": {
-        "pythonLab": "Conceptual SL foundation topic\u2014explore the Paradigm Router & Practice Suite instead."
+        "pythonLab": "Conceptual SL foundation topic—explore the Paradigm Router & Practice Suite instead."
       },
       "explainer": {
         "intuition": "Machine learning flips classic coding on its head: instead of hand-writing rules, we feed data so the system learns rules itself. Supervised learning studies with an answer key, unsupervised learning sorts without labels, reinforcement learning learns by trial-and-error rewards, and transfer learning reuses an existing model's brain for a related task.",
@@ -59,19 +59,19 @@ window.IBCS_UNITS['A4'] = {
         "flashcards": [
           {
             "front": "Supervised Learning",
-            "back": "Learns a mapping from inputs to known target labels (classification or regression)."
+            "back": "Trains on labeled input–output pairs to predict continuous values (regression) or discrete categories (classification)."
           },
           {
             "front": "Unsupervised Learning",
-            "back": "Uncovers hidden patterns or groupings in unlabelled data (e.g., customer segmentation)."
+            "back": "Discovers hidden patterns, clusters, or associations directly from unlabeled data without ground-truth targets."
           },
           {
             "front": "Reinforcement Learning",
-            "back": "An agent takes actions in an environment and learns a policy from rewards and penalties."
+            "back": "An agent learns an optimal policy through trial-and-error actions guided by cumulative rewards and penalties."
           },
           {
             "front": "Transfer Learning",
-            "back": "Reuses weights learned on a broad source task to accelerate learning on a specialized target task."
+            "back": "**Pros:** Cuts training time and data needs by reusing pre-trained features. **Cons:** Fails if source and target domains differ too sharply."
           }
         ],
         "cloze": {
@@ -191,7 +191,7 @@ window.IBCS_UNITS['A4'] = {
             "Supervised classification"
           ],
           "answerIndex": 1,
-          "explanation": "No target labels are provided and the objective is grouping similar users\u2014this is unsupervised learning."
+          "explanation": "No target labels are provided and the objective is grouping similar users—this is unsupervised learning."
         },
         {
           "id": "A4.1.1-Q2",
@@ -237,10 +237,10 @@ window.IBCS_UNITS['A4'] = {
         "examPractice": true
       },
       "disabledReasons": {
-        "pythonLab": "Hardware & deployment architecture topic\u2014test latency/cost trade-offs in the Hardware Configurator."
+        "pythonLab": "Hardware & deployment architecture topic—test latency/cost trade-offs in the Hardware Configurator."
       },
       "explainer": {
-        "intuition": "Training a giant neural network is like moving a mountain of pebbles\u2014CPUs have a few super-fast forklifts, whereas GPUs and TPUs have thousands of coordinated shovels working in parallel on matrix math. Once trained, you decide where the model runs: mighty Cloud clusters or instant, private Edge chips.",
+        "intuition": "Training a giant neural network is like moving a mountain of pebbles—CPUs have a few super-fast forklifts, whereas GPUs and TPUs have thousands of coordinated shovels working in parallel on matrix math. Once trained, you decide where the model runs: mighty Cloud clusters or instant, private Edge chips.",
         "keyPoints": [
           "CPUs excel at sequential branching logic and lightweight tabular models; GPUs & TPUs accelerate massive parallel matrix multiplications.",
           "VRAM / high-bandwidth memory limits the maximum model size and batch size during training.",
@@ -276,20 +276,20 @@ window.IBCS_UNITS['A4'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "Why do GPUs beat CPUs for deep learning?",
-            "back": "Thousands of simpler cores execute massive parallel matrix multiplications simultaneously."
+            "front": "GPU vs. CPU for ML",
+            "back": "**GPUs** offer thousands of parallel cores ideal for matrix multiplication; **CPUs** excel at sequential logic with lower parallel throughput."
           },
           {
             "front": "TPU (Tensor Processing Unit)",
-            "back": "Custom ASIC hardware built specifically to accelerate high-throughput tensor/matrix operations."
+            "back": "An application-specific accelerator engineered specifically for high-throughput tensor and deep-learning matrix operations."
           },
           {
-            "front": "Key strengths of Edge ML deployment",
-            "back": "Ultra-low latency, offline operation, and raw user data stays private on the device."
+            "front": "Cloud ML Deployment",
+            "back": "**Pros:** Elastic compute scaling and massive storage. **Cons:** Network latency, ongoing costs, and data-privacy transmission risks."
           },
           {
-            "front": "Key constraint of Edge ML deployment",
-            "back": "Limited RAM/storage, strict battery/thermal envelopes\u2014often requires smaller quantized models."
+            "front": "Edge ML Deployment",
+            "back": "**Pros:** Ultra-low latency, offline operation, and local privacy. **Cons:** Strict limits on power, memory, and model size."
           }
         ],
         "mythbuster": [
@@ -420,7 +420,7 @@ window.IBCS_UNITS['A4'] = {
         "examPractice": true
       },
       "explainer": {
-        "intuition": "Garbage in, garbage out! Real-world tables arrive with missing blanks, duplicate rows, impossible typos (age = 410), and wildly mismatched units. Cleaning repairs the data BEFORE training\u2014and crucially, any mean/min/max used for cleaning must be computed strictly on the training set to prevent data leakage.",
+        "intuition": "Garbage in, garbage out! Real-world tables arrive with missing blanks, duplicate rows, impossible typos (age = 410), and wildly mismatched units. Cleaning repairs the data BEFORE training—and crucially, any mean/min/max used for cleaning must be computed strictly on the training set to prevent data leakage.",
         "keyPoints": [
           "Handle missing values via deletion (if rare) or imputation (mean for symmetric data, median for skewed/outlier data, mode for categories).",
           "Remove exact duplicates so test records don't leak into training or artificially inflate confidence.",
@@ -456,20 +456,20 @@ window.IBCS_UNITS['A4'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "Why prefer Median over Mean imputation?",
-            "back": "The median is robust against extreme outliers, whereas a single huge value skews the mean."
+            "front": "Data Cleaning",
+            "back": "Removing duplicates, fixing formatting errors, and handling missing or noisy values so models learn true signal."
           },
           {
-            "front": "Min-Max Normalization Formula",
-            "back": "x_norm = (x - min) / (max - min), mapping values into [0, 1]."
+            "front": "Median vs. Mean Imputation",
+            "back": "**Median** resists extreme outliers in skewed features, whereas **mean** imputation can be distorted by a few extreme values."
           },
           {
-            "front": "One-Hot Encoding",
-            "back": "Converts nominal text categories (e.g., Red/Green/Blue) into binary 0/1 indicator columns without inventing false numeric order."
+            "front": "Normalization (Min-Max Scaling)",
+            "back": "Rescales numeric features into a fixed range (typically `[0, 1]`) so large-magnitude features do not dominate distance calculations."
           },
           {
-            "front": "Data Leakage Prevention Rule",
-            "back": "Split train/test FIRST, then fit scalers and imputers ONLY on the training fold."
+            "front": "Standardization (Z-Score)",
+            "back": "Centers features to mean `0` and standard deviation `1`, preserving outlier spacing better than strict min-max scaling."
           }
         ],
         "sequencer": {
@@ -494,9 +494,9 @@ window.IBCS_UNITS['A4'] = {
             "feedback": "True! Information from the test set leaks into training transformation parameters."
           },
           {
-            "statement": "Distance-based models like KNN and K-Means are heavily affected if one feature ranges 0\u20131 and another ranges 0\u2013100,000.",
+            "statement": "Distance-based models like KNN and K-Means are heavily affected if one feature ranges 0–1 and another ranges 0–100,000.",
             "isTrue": true,
-            "feedback": "True! Without scaling, the 0\u2013100,000 feature completely dominates Euclidean distance."
+            "feedback": "True! Without scaling, the 0–100,000 feature completely dominates Euclidean distance."
           }
         ],
         "matcher": [
@@ -564,7 +564,7 @@ window.IBCS_UNITS['A4'] = {
           "type": "self_mark",
           "commandTerm": "Explain",
           "marks": 3,
-          "prompt": "A bank's loan dataset contains 'Annual_Income' (range $20,000\u2013$250,000) and 'Years_Employed' (range 0\u201330). **Explain** why feature scaling is necessary before applying K-Nearest Neighbours.",
+          "prompt": "A bank's loan dataset contains 'Annual_Income' (range $20,000–$250,000) and 'Years_Employed' (range 0–30). **Explain** why feature scaling is necessary before applying K-Nearest Neighbours.",
           "hint": "Link Euclidean distance -> scale dominance by Annual_Income -> Years_Employed effectively ignored -> normalized features contribute fairly.",
           "rubric": [
             "1 mark: KNN measures similarity using distance metrics such as Euclidean distance across all features.",
@@ -609,9 +609,9 @@ window.IBCS_UNITS['A4'] = {
           "Removes irrelevant (zero signal) and redundant (highly correlated duplicate) features.",
           "Reduces overfitting, speeds up training, and lowers storage/inference cost.",
           "Three classic families: Filter methods (correlation / mutual info), Wrapper methods (RFE / forward selection), and Embedded methods (Lasso L1 / Tree importance).",
-          "Crucial distinction from PCA: feature selection keeps a subset of the ORIGINAL named columns\u2014it does not blend them into abstract axes."
+          "Crucial distinction from PCA: feature selection keeps a subset of the ORIGINAL named columns—it does not blend them into abstract axes."
         ],
-        "examTip": "Remember the 3 families\u2014Filter (fast, model-agnostic stats), Wrapper (slow, evaluates subsets directly on the model), Embedded (built into training like Lasso or Decision Tree splits).",
+        "examTip": "Remember the 3 families—Filter (fast, model-agnostic stats), Wrapper (slow, evaluates subsets directly on the model), Embedded (built into training like Lasso or Decision Tree splits).",
         "vocab": [
           {
             "term": "Filter Method",
@@ -640,20 +640,20 @@ window.IBCS_UNITS['A4'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "Filter Method (Example & Pro/Con)",
-            "back": "Uses stats like Pearson correlation. Very fast & model-independent, but ignores feature interactions."
+            "front": "Feature Selection",
+            "back": "Choosing the most informative subset of original features to reduce overfitting, speed up training, and improve interpretability."
           },
           {
-            "front": "Wrapper Method (Example & Pro/Con)",
-            "back": "e.g., Recursive Feature Elimination (RFE). Captures model-specific interactions, but computationally expensive."
+            "front": "Filter Methods",
+            "back": "**Pros:** Fast and model-independent statistical ranking. **Cons:** Ignores feature interactions and specific model behaviour."
           },
           {
-            "front": "Embedded Method (Example)",
-            "back": "Feature selection occurs during model fitting\u2014e.g., L1 (Lasso) shrinking weak weights to 0, or Decision Tree Gini importance."
+            "front": "Wrapper Methods",
+            "back": "**Pros:** Finds high-accuracy subsets tailored to a model. **Cons:** Computationally expensive due to repeated retraining."
           },
           {
-            "front": "Feature Selection vs. PCA",
-            "back": "Feature selection keeps original interpretable columns; PCA creates new blended linear combinations."
+            "front": "Embedded Methods",
+            "back": "Perform feature selection automatically during model training (e.g., L1 Lasso regularization or Decision Tree splits)."
           }
         ],
         "sortIt": {
@@ -776,10 +776,10 @@ window.IBCS_UNITS['A4'] = {
           "prompt": "A student-performance model initially includes 65 columns, including student IDs, shoe sizes, and three duplicate attendance metrics. **Explain** two benefits of applying feature selection before training.",
           "hint": "Give TWO distinct benefits, each with a clear technical cause -> effect chain (e.g., overfitting reduction + faster training/interpretability).",
           "rubric": [
-            "1 mark: Benefit 1 \u2014 Reduces overfitting / improves generalization.",
-            "1 mark: Cause \u2014 Removing irrelevant noise (IDs, shoe size) stops the model from fitting spurious patterns that fail on unseen students.",
-            "1 mark: Benefit 2 \u2014 Reduces training/inference time and simplifies interpretability (or removes multicollinearity).",
-            "1 mark: Cause \u2014 Fewer input columns mean fewer parameters to compute and eliminate unstable redundant weights from duplicate attendance columns."
+            "1 mark: Benefit 1 — Reduces overfitting / improves generalization.",
+            "1 mark: Cause — Removing irrelevant noise (IDs, shoe size) stops the model from fitting spurious patterns that fail on unseen students.",
+            "1 mark: Benefit 2 — Reduces training/inference time and simplifies interpretability (or removes multicollinearity).",
+            "1 mark: Cause — Fewer input columns mean fewer parameters to compute and eliminate unstable redundant weights from duplicate attendance columns."
           ],
           "modelAnswer": "First, feature selection reduces overfitting because removing irrelevant variables such as student IDs and shoe sizes prevents the model from memorizing random coincidences in the training set, improving generalization to unseen students. Second, removing redundant attendance metrics lowers computational cost and improves model stability because fewer features require fewer matrix operations and eliminate multicollinearity between duplicate inputs."
         }
@@ -799,7 +799,7 @@ window.IBCS_UNITS['A4'] = {
         "examPractice": true
       },
       "explainer": {
-        "intuition": "Imagine photographing a 3D sculpture from the single angle that captures its clearest silhouette\u2014that's Principal Component Analysis (PCA)! Instead of deleting columns, PCA rotates the coordinate axes to line up with maximum variance (PC1, PC2...) and drops the flat, low-variance directions.",
+        "intuition": "Imagine photographing a 3D sculpture from the single angle that captures its clearest silhouette—that's Principal Component Analysis (PCA)! Instead of deleting columns, PCA rotates the coordinate axes to line up with maximum variance (PC1, PC2...) and drops the flat, low-variance directions.",
         "keyPoints": [
           "Tackles the Curse of Dimensionality: as dimensions grow, data points spread thinly across volume and distance metrics lose contrast.",
           "PCA creates new orthogonal (uncorrelated) axes called Principal Components ordered by how much variance they capture.",
@@ -828,27 +828,27 @@ window.IBCS_UNITS['A4'] = {
       },
       "simId": "A4.2.3",
       "experiments": [
-        "Rotate the projection line angle from 0\u00b0 to 180\u00b0 and hunt for the exact angle where Explained Variance hits its peak (PC1!).",
+        "Rotate the projection line angle from 0° to 180° and hunt for the exact angle where Explained Variance hits its peak (PC1!).",
         "Click 'Snap to Optimal PC1' and observe how projection error lines shrink to their minimum.",
         "Compare explained variance vs. information lost when projecting a correlated 2D cloud onto 1D."
       ],
       "practice": {
         "flashcards": [
           {
-            "front": "What does PC1 represent?",
-            "back": "The linear axis capturing the highest possible variance across the standardized dataset."
+            "front": "Dimensionality Reduction",
+            "back": "Transforming high-dimensional data into fewer combined axes while retaining as much essential information as possible."
           },
           {
-            "front": "What is the relationship between PC1 and PC2?",
-            "back": "They are orthogonal (perpendicular / uncorrelated), with PC2 capturing the maximum remaining variance."
+            "front": "Principal Component Analysis (PCA)",
+            "back": "**Pros:** Mitigates the curse of dimensionality and removes correlated noise. **Cons:** Synthetic components lose direct feature interpretability."
           },
           {
-            "front": "Main downside of PCA vs. Feature Selection",
-            "back": "Loss of interpretability\u2014PC1 might be '0.62*Height + 0.58*Weight - 0.31*Age' rather than a single readable column."
+            "front": "Principal Component 1 (PC1)",
+            "back": "The orthogonal axis capturing the single largest direction of variance across the standardized dataset."
           },
           {
-            "front": "Why standardize features before PCA?",
-            "back": "PCA maximizes variance; unscaled features with large units would unfairly dominate PC1."
+            "front": "Curse of Dimensionality",
+            "back": "As feature count grows, data becomes sparse and distance metrics lose contrast, requiring exponentially more samples."
           }
         ],
         "cloze": {
@@ -914,7 +914,7 @@ window.IBCS_UNITS['A4'] = {
               "It converts categories into SQL joins"
             ],
             "answerIndex": 1,
-            "explanation": "Humans can plot 2D/3D scatter charts; PCA projects high-dimensional structure onto 2\u20133 axes preserving maximal variance."
+            "explanation": "Humans can plot 2D/3D scatter charts; PCA projects high-dimensional structure onto 2–3 axes preserving maximal variance."
           }
         ]
       },
@@ -956,11 +956,11 @@ window.IBCS_UNITS['A4'] = {
           "prompt": "A hospital has 180 numeric biomarker measurements per patient for only 250 patients. **Evaluate** applying PCA to reduce these 180 biomarkers to 15 principal components before training a diagnostic classifier.",
           "hint": "Weigh Strengths (mitigates curse of dimensionality, removes correlated noise, speeds up training) vs Limitations (loses clinical interpretability, discards 15+ subtle variance, linear-only) + balanced medical conclusion.",
           "rubric": [
-            "1-2 marks: Strengths \u2014 With 180 features and only 250 rows, PCA drastically mitigates the curse of dimensionality, removes correlated redundancy, reduces overfitting, and cuts training compute.",
-            "1-2 marks: Limitations \u2014 Principal components blend original biomarkers, destroying clinical interpretability for doctors; dropping minor variance could erase rare diagnostic signals; assumes linear variance structure.",
-            "1-2 marks: Supported judgment \u2014 Valuable for stabilizing prediction accuracy on wide medical data, provided clinicians validate retained variance and pair it with interpretable biomarker audits."
+            "1-2 marks: Strengths — With 180 features and only 250 rows, PCA drastically mitigates the curse of dimensionality, removes correlated redundancy, reduces overfitting, and cuts training compute.",
+            "1-2 marks: Limitations — Principal components blend original biomarkers, destroying clinical interpretability for doctors; dropping minor variance could erase rare diagnostic signals; assumes linear variance structure.",
+            "1-2 marks: Supported judgment — Valuable for stabilizing prediction accuracy on wide medical data, provided clinicians validate retained variance and pair it with interpretable biomarker audits."
           ],
-          "modelAnswer": "Because the hospital has nearly as many features (180) as patients (250), applying PCA brings major benefits: it combats the curse of dimensionality, compresses collinear biomarkers into uncorrelated axes, reduces overfitting, and accelerates model training. However, PCA creates synthetic linear combinations of biomarkers, meaning clinicians can no longer read which specific lab test drove a diagnosis\u2014a serious barrier to medical trust. Additionally, discarding smaller-variance components risks removing subtle signals crucial for rare conditions. Overall, PCA is a strong mathematical tool here to prevent overfitting, but only if retained variance is high and clinical interpretability requirements are satisfied alongside it."
+          "modelAnswer": "Because the hospital has nearly as many features (180) as patients (250), applying PCA brings major benefits: it combats the curse of dimensionality, compresses collinear biomarkers into uncorrelated axes, reduces overfitting, and accelerates model training. However, PCA creates synthetic linear combinations of biomarkers, meaning clinicians can no longer read which specific lab test drove a diagnosis—a serious barrier to medical trust. Additionally, discarding smaller-variance components risks removing subtle signals crucial for rare conditions. Overall, PCA is a strong mathematical tool here to prevent overfitting, but only if retained variance is high and clinical interpretability requirements are satisfied alongside it."
         }
       ]
     },
@@ -985,7 +985,7 @@ window.IBCS_UNITS['A4'] = {
           "Loss function: Mean Squared Error (MSE) heavily penalizes large residuals and creates a smooth convex bowl.",
           "Gradient Descent iteratively updates parameters downhill by subtracting learning_rate * gradient; too high a learning rate overshoots and diverges."
         ],
-        "examTip": "Watch out for extrapolation! A linear model fitted to houses aged 1\u201330 years can produce absurd predictions when extrapolated wildly outside its training range.",
+        "examTip": "Watch out for extrapolation! A linear model fitted to houses aged 1–30 years can produce absurd predictions when extrapolated wildly outside its training range.",
         "vocab": [
           {
             "term": "Residual",
@@ -1008,26 +1008,26 @@ window.IBCS_UNITS['A4'] = {
       "simId": "A4.3.1",
       "experiments": [
         "Drag Slope (m) and Intercept (b) manually to shrink the red residual bars and drive MSE below 15.",
-        "Click 'Step Gradient Descent' repeatedly\u2014or 'Auto-Fit'\u2014to watch parameters slide into the minimum MSE bowl.",
+        "Click 'Step Gradient Descent' repeatedly—or 'Auto-Fit'—to watch parameters slide into the minimum MSE bowl.",
         "Click on the canvas to drop an extreme outlier far off the line and see how strongly squared residuals pull the best-fit line."
       ],
       "practice": {
         "flashcards": [
           {
-            "front": "Linear Regression Equation",
-            "back": "y_hat = m*x + b (slope/weight m, y-intercept/bias b)."
+            "front": "Linear Regression",
+            "back": "Models a continuous target using a linear equation (`y = mx + b`) fitted to minimize squared prediction errors."
           },
           {
-            "front": "Why square residuals in MSE?",
-            "back": "Prevents positive and negative errors from cancelling out, penalizes large errors strongly, and makes the curve smoothly differentiable."
+            "front": "Mean Squared Error (MSE)",
+            "back": "The average squared difference between predicted and actual values, penalizing large errors more heavily than small ones."
           },
           {
-            "front": "What happens if Learning Rate is too high?",
-            "back": "Gradient descent overshoots the minimum and oscillates or diverges."
+            "front": "Gradient Descent",
+            "back": "An iterative optimization algorithm that updates model parameters opposite the loss gradient to reach a minimum."
           },
           {
-            "front": "When does Linear Regression fail?",
-            "back": "When the true relationship is strongly non-linear (e.g., U-shaped curve) or when predicting discrete categories."
+            "front": "Learning Rate (α)",
+            "back": "Step size for parameter updates: too small converges slowly; too large overshoots and diverges."
           }
         ],
         "sequencer": {
@@ -1054,7 +1054,7 @@ window.IBCS_UNITS['A4'] = {
             "def": "Loss function equal to (1/n) * sum((y - y_hat)^2)."
           },
           {
-            "term": "R-Squared (R\u00b2)",
+            "term": "R-Squared (R²)",
             "def": "Proportion of variance in the target variable explained by the regression line."
           }
         ],
@@ -1125,9 +1125,9 @@ window.IBCS_UNITS['A4'] = {
             "1 mark: Models continuous output y_hat = m*x + b using historical (temperature, megawatt) pairs.",
             "1 mark: Measures error via residuals / Mean Squared Error across training points.",
             "1 mark: Optimizes m and b (e.g., via gradient descent or ordinary least squares) to minimize MSE.",
-            "1 mark: Limitation \u2014 Linear regression assumes a straight monotonic relationship, so it severely underfits a U-shaped curve where both very cold and very hot days spike energy usage."
+            "1 mark: Limitation — Linear regression assumes a straight monotonic relationship, so it severely underfits a U-shaped curve where both very cold and very hot days spike energy usage."
           ],
-          "modelAnswer": "Linear regression represents demand as a straight line y_hat = m*x + b fitted to historical temperature-demand pairs. It quantifies prediction error using squared residuals (Mean Squared Error) and adjusts the slope m and intercept b iteratively\u2014such as through gradient descent\u2014until total MSE is minimized. Once trained, plugging in any new temperature outputs a continuous megawatt forecast. However, because linear regression can only fit a straight line, it severely underfits a U-shaped demand curve where both winter heating and summer air-conditioning cause high usage at opposite temperature extremes."
+          "modelAnswer": "Linear regression represents demand as a straight line y_hat = m*x + b fitted to historical temperature-demand pairs. It quantifies prediction error using squared residuals (Mean Squared Error) and adjusts the slope m and intercept b iteratively—such as through gradient descent—until total MSE is minimized. Once trained, plugging in any new temperature outputs a continuous megawatt forecast. However, because linear regression can only fit a straight line, it severely underfits a U-shaped demand curve where both winter heating and summer air-conditioning cause high usage at opposite temperature extremes."
         }
       ]
     },
@@ -1145,9 +1145,9 @@ window.IBCS_UNITS['A4'] = {
         "examPractice": true
       },
       "explainer": {
-        "intuition": "Unlike regression's continuous number, classification assigns inputs into discrete buckets ('Spam' vs. 'Safe'). You have three classic IB heroes: KNN votes with its K closest neighbours, Logistic Regression squashes a linear score through an S-shaped Sigmoid into a 0\u20131 probability, and Decision Trees ask clean yes/no questions that split data into purer branches.",
+        "intuition": "Unlike regression's continuous number, classification assigns inputs into discrete buckets ('Spam' vs. 'Safe'). You have three classic IB heroes: KNN votes with its K closest neighbours, Logistic Regression squashes a linear score through an S-shaped Sigmoid into a 0–1 probability, and Decision Trees ask clean yes/no questions that split data into purer branches.",
         "keyPoints": [
-          "K-Nearest Neighbours (KNN): lazy learner\u2014stores training points and takes a majority vote of the K nearest neighbours (prefer odd K for binary ties; small K overfits, huge K underfits).",
+          "K-Nearest Neighbours (KNN): lazy learner—stores training points and takes a majority vote of the K nearest neighbours (prefer odd K for binary ties; small K overfits, huge K underfits).",
           "Logistic Regression: passes z = w*x + b through the Sigmoid function 1/(1+e^-z) to output probability p in (0,1), then applies a decision threshold (default 0.5).",
           "Decision Trees: recursively split features to maximize node purity (minimizing Gini impurity or Entropy); easy to interpret, prone to overfitting unless max depth is pruned."
         ],
@@ -1175,25 +1175,25 @@ window.IBCS_UNITS['A4'] = {
       "experiments": [
         "Mode 1 (KNN): Click anywhere on the scatter plot to classify a query point, then sweep K from 1 to 11 to see how noisy outliers lose power.",
         "Mode 2 (Logistic Regression): Drag the probability threshold from 0.50 down to 0.25 and observe how the Sigmoid decision boundary shifts.",
-        "Mode 3 (Decision Tree): Increase max depth from 1 to 4 and watch pure rectangular regions carve out the classes\u2014and start memorizing noise at high depth."
+        "Mode 3 (Decision Tree): Increase max depth from 1 to 4 and watch pure rectangular regions carve out the classes—and start memorizing noise at high depth."
       ],
       "practice": {
         "flashcards": [
           {
-            "front": "Why use an odd K in binary KNN?",
-            "back": "Prevents 50/50 majority-vote ties between the two classes."
+            "front": "K-Nearest Neighbours (KNN)",
+            "back": "**Pros:** Simple, non-parametric, zero training cost. **Cons:** Slow `O(n)` inference and high memory use on large datasets."
           },
           {
-            "front": "Why is KNN called a 'lazy learner'?",
-            "back": "Training barely computes anything\u2014it stores all data and does the distance work at prediction time."
+            "front": "Logistic Regression",
+            "back": "Applies the sigmoid function to a linear combination of inputs to output calibrated class probabilities between `0` and `1`."
           },
           {
-            "front": "Logistic Regression output",
-            "back": "A probability p in (0, 1) via Sigmoid, converted to a discrete class using a threshold."
+            "front": "Decision Tree",
+            "back": "**Pros:** Transparent, human-interpretable rules. **Cons:** Deep unpruned trees easily overfit training noise."
           },
           {
-            "front": "Why prune a Decision Tree?",
-            "back": "Unpruned deep trees memorize individual training noise (overfitting); limiting max depth improves generalization."
+            "front": "Gini Impurity / Entropy",
+            "back": "Metrics measuring class mixing inside a node; decision trees choose splits that maximize purity gain."
           }
         ],
         "sortIt": {
@@ -1258,7 +1258,7 @@ window.IBCS_UNITS['A4'] = {
               "2.718"
             ],
             "answerIndex": 1,
-            "explanation": "Since e^0 = 1, 1 / (1 + 1) = 0.5\u2014right on the default decision boundary."
+            "explanation": "Since e^0 = 1, 1 / (1 + 1) = 0.5—right on the default decision boundary."
           },
           {
             "q": "A decision tree leaf contains 10 Spam and 0 Safe emails. What is its Gini impurity?",
@@ -1289,7 +1289,7 @@ window.IBCS_UNITS['A4'] = {
           "options": [
             "Safe",
             "Spam",
-            "Tie \u2014 cannot classify",
+            "Tie — cannot classify",
             "0.67"
           ],
           "answerIndex": 1,
@@ -1307,7 +1307,7 @@ window.IBCS_UNITS['A4'] = {
             "1 mark: It chooses the split producing the purest child subsets (greatest reduction in impurity).",
             "1 mark: Without depth limits or pruning, the tree keeps splitting until leaves isolate individual noisy training examples, failing to generalize to unseen data."
           ],
-          "modelAnswer": "At every node, a decision tree tests candidate feature splits and picks the one that achieves the greatest drop in disorder\u2014measured by Gini impurity or Entropy\u2014so child branches become as class-pure as possible. If allowed to grow without a depth cap or pruning, the tree creates tiny leaves tailored to individual noisy training points, memorizing the training set and degrading accuracy on unseen data."
+          "modelAnswer": "At every node, a decision tree tests candidate feature splits and picks the one that achieves the greatest drop in disorder—measured by Gini impurity or Entropy—so child branches become as class-pure as possible. If allowed to grow without a depth cap or pruning, the tree creates tiny leaves tailored to individual noisy training points, memorizing the training set and degrading accuracy on unseen data."
         },
         {
           "id": "A4.3.2-Q3",
@@ -1322,7 +1322,7 @@ window.IBCS_UNITS['A4'] = {
             "1 mark: Logistic Regression stores only a compact vector of learned weights and one bias term, needing negligible memory.",
             "1 mark: Logistic Regression predicts in instant constant time via a single dot product + sigmoid and lets developers tune the probability threshold for 'Urgent' alerts."
           ],
-          "modelAnswer": "KNN is a lazy learner, so deploying it would require storing all 1,000,000 training messages on the phone and computing a million distances for every incoming message\u2014violating mobile memory and speed constraints. In contrast, Logistic Regression compresses training into a tiny set of learned weights and a bias term, requiring minimal storage and predicting instantaneously via a single dot product and sigmoid calculation. It also yields calibrated probabilities, allowing the app to tune its threshold to avoid missing urgent alerts."
+          "modelAnswer": "KNN is a lazy learner, so deploying it would require storing all 1,000,000 training messages on the phone and computing a million distances for every incoming message—violating mobile memory and speed constraints. In contrast, Logistic Regression compresses training into a tiny set of learned weights and a bias term, requiring minimal storage and predicting instantaneously via a single dot product and sigmoid calculation. It also yields calibrated probabilities, allowing the app to tune its threshold to avoid missing urgent alerts."
         }
       ]
     },
@@ -1340,7 +1340,7 @@ window.IBCS_UNITS['A4'] = {
         "examPractice": true
       },
       "explainer": {
-        "intuition": "Model PARAMETERS (like weights m, b) are learned automatically from data; HYPERPARAMETERS (like K in KNN, tree max depth, or learning rate) are the knobs YOU set beforehand. To tune them honestly without cheating on your final test set, you use K-Fold Cross-Validation and inspect Precision, Recall, and F1\u2014never Accuracy alone on imbalanced datasets!",
+        "intuition": "Model PARAMETERS (like weights m, b) are learned automatically from data; HYPERPARAMETERS (like K in KNN, tree max depth, or learning rate) are the knobs YOU set beforehand. To tune them honestly without cheating on your final test set, you use K-Fold Cross-Validation and inspect Precision, Recall, and F1—never Accuracy alone on imbalanced datasets!",
         "keyPoints": [
           "Confusion Matrix tracks TP, FP, TN, FN. Accuracy = (TP+TN)/Total fails badly on imbalanced classes (e.g., 99% healthy patients).",
           "Precision = TP/(TP+FP) guards against false alarms (spam filters). Recall = TP/(TP+FN) guards against missed positives (cancer/fraud detection). F1 balances both.",
@@ -1355,11 +1355,11 @@ window.IBCS_UNITS['A4'] = {
           },
           {
             "term": "Precision",
-            "def": "TP / (TP + FP) \u2014 proportion of positive predictions that were genuinely positive."
+            "def": "TP / (TP + FP) — proportion of positive predictions that were genuinely positive."
           },
           {
             "term": "Recall",
-            "def": "TP / (TP + FN) \u2014 proportion of actual positives successfully caught by the model."
+            "def": "TP / (TP + FN) — proportion of actual positives successfully caught by the model."
           },
           {
             "term": "K-Fold Cross-Validation",
@@ -1377,19 +1377,19 @@ window.IBCS_UNITS['A4'] = {
         "flashcards": [
           {
             "front": "Parameter vs. Hyperparameter",
-            "back": "Parameters (weights/biases) are learned during training; Hyperparameters (K, depth, lr) are set BEFORE training."
+            "back": "**Parameters** (e.g., weights) are learned from data during training; **hyperparameters** (e.g., `K`, depth, learning rate) are set beforehand."
           },
           {
-            "front": "Precision vs. Recall \u2014 Fraud / Cancer?",
-            "back": "Prioritize RECALL (minimize False Negatives so sick patients aren't sent home untreated)."
+            "front": "Confusion Matrix",
+            "back": "A table summarizing **TP**, **TN**, **FP**, and **FN** counts to reveal exactly where a classifier succeeds or errs."
           },
           {
-            "front": "Precision vs. Recall \u2014 Spam Filter?",
-            "back": "Prioritize PRECISION (minimize False Positives so important emails aren't binned as spam)."
+            "front": "Precision vs. Recall",
+            "back": "**Precision** measures how many predicted positives are truly positive; **Recall** measures how many actual positives were caught."
           },
           {
-            "front": "F1-Score Formula",
-            "back": "2 * (Precision * Recall) / (Precision + Recall) \u2014 harmonic mean punishing extreme imbalance."
+            "front": "K-Fold Cross-Validation",
+            "back": "Splits training data into `K` folds, rotating validation across every fold to estimate generalization reliably without touching the test set."
           }
         ],
         "cloze": {
@@ -1421,11 +1421,11 @@ window.IBCS_UNITS['A4'] = {
         "matcher": [
           {
             "term": "Underfitting (High Bias)",
-            "def": "Model too simple\u2014both training error and validation error stay high."
+            "def": "Model too simple—both training error and validation error stay high."
           },
           {
             "term": "Overfitting (High Variance)",
-            "def": "Model memorizes noise\u2014training error is near 0% while validation error climbs."
+            "def": "Model memorizes noise—training error is near 0% while validation error climbs."
           },
           {
             "term": "Grid Search",
@@ -1484,7 +1484,7 @@ window.IBCS_UNITS['A4'] = {
           "commandTerm": "Explain",
           "marks": 3,
           "prompt": "Only 1% of credit-card transactions are fraudulent. **Explain** why accuracy alone is misleading here and which metric should be prioritized instead.",
-          "hint": "Show the 99% dummy classifier trap -> link False Negatives to missed fraud -> justify Recall (and F1 to avoid flagging every single customer).",
+          "hint": "Compare what a naive majority-class baseline would score in accuracy versus the real cost of missed fraud cases (False Negatives), then justify a more suitable metric.",
           "rubric": [
             "1 mark: A trivial model predicting 'Legitimate' for every transaction still scores 99% accuracy despite catching zero fraud.",
             "1 mark: Recall (TP / (TP + FN)) directly measures the fraction of actual frauds caught, minimizing costly False Negatives.",
@@ -1505,7 +1505,7 @@ window.IBCS_UNITS['A4'] = {
             "1 mark: For each candidate combo, train K times (each time holding out 1 fold for validation) and average the K validation scores.",
             "1 mark: Retrain the winning hyperparameter setup on the full training set and report final unbiased performance once on the holdout test set."
           ],
-          "modelAnswer": "First, the dataset is split so a final holdout test set is locked away untouched. The remaining training data is divided into K equal folds, and Grid Search defines candidate hyperparameter combinations (such as K values or tree depths). For every combination, the algorithm trains K times\u2014using K-1 folds to train and the remaining fold to validate\u2014averaging all K scores for a reliable generalization estimate. Finally, the highest-scoring hyperparameter set is retrained on all training data and evaluated once on the untouched holdout test set."
+          "modelAnswer": "First, the dataset is split so a final holdout test set is locked away untouched. The remaining training data is divided into K equal folds, and Grid Search defines candidate hyperparameter combinations (such as K values or tree depths). For every combination, the algorithm trains K times—using K-1 folds to train and the remaining fold to validate—averaging all K scores for a reliable generalization estimate. Finally, the highest-scoring hyperparameter set is retrained on all training data and evaluated once on the untouched holdout test set."
         }
       ]
     },
@@ -1527,7 +1527,7 @@ window.IBCS_UNITS['A4'] = {
         "keyPoints": [
           "K-Means partitions unlabelled points into K spherical clusters by minimizing inertia (WCSS).",
           "Two-step loop: (1) Assign each point to closest centroid, (2) Recompute each centroid as the mean of its assigned points, repeat until convergence.",
-          "Elbow Method plots WCSS vs. K\u2014pick the K where adding another cluster stops yielding big drops in WCSS.",
+          "Elbow Method plots WCSS vs. K—pick the K where adding another cluster stops yielding big drops in WCSS.",
           "Sensitive to random initial centroids (solved via K-Means++ or multiple restarts) and struggles with non-spherical shapes or outliers."
         ],
         "examTip": "Never confuse K in K-Means (number of unlabelled clusters) with K in KNN (number of labelled nearest neighbours)!",
@@ -1559,20 +1559,20 @@ window.IBCS_UNITS['A4'] = {
       "practice": {
         "flashcards": [
           {
+            "front": "K-Means Clustering",
+            "back": "Unsupervised algorithm that partitions unlabeled points into `K` clusters by iteratively assigning points to nearest centroids and recomputing means."
+          },
+          {
+            "front": "K-Means Trade-Offs",
+            "back": "**Pros:** Fast and scales well to large numeric datasets. **Cons:** Requires pre-choosing `K`, sensitive to initialization and non-spherical clusters."
+          },
+          {
+            "front": "Elbow Method",
+            "back": "Plots within-cluster sum of squares (inertia) against `K` to spot the bend where adding more clusters yields diminishing returns."
+          },
+          {
             "front": "K-Means vs. KNN",
-            "back": "K-Means = Unsupervised clustering into K groups; KNN = Supervised classification voting with K labelled neighbours."
-          },
-          {
-            "front": "K-Means Update Step",
-            "back": "Recalculates each centroid as the arithmetic mean of all points currently assigned to that cluster."
-          },
-          {
-            "front": "Why does WCSS always drop as K increases?",
-            "back": "More centroids shorten distances; at K = N (one cluster per point), WCSS hits 0\u2014which is useless!"
-          },
-          {
-            "front": "How to fix poor random centroid starts?",
-            "back": "Run K-Means multiple times with different seeds (or K-Means++ initialization) and pick the lowest WCSS."
+            "back": "**K-Means** is unsupervised clustering finding centroids; **KNN** is supervised classification voting among labeled neighbours."
           }
         ],
         "sequencer": {
@@ -1624,7 +1624,7 @@ window.IBCS_UNITS['A4'] = {
               "Scaled 2D customer clusters"
             ],
             "answerIndex": 1,
-            "explanation": "K-Means relies on Euclidean distance to a single centre, assuming convex/spherical blobs\u2014concentric rings share the same centre!"
+            "explanation": "K-Means relies on Euclidean distance to a single centre, assuming convex/spherical blobs—concentric rings share the same centre!"
           }
         ]
       },
@@ -1648,7 +1648,7 @@ window.IBCS_UNITS['A4'] = {
             "K = 5"
           ],
           "answerIndex": 2,
-          "explanation": "WCSS drops steeply up to K = 3 and flattens sharply thereafter\u2014K = 3 is the elbow."
+          "explanation": "WCSS drops steeply up to K = 3 and flattens sharply thereafter—K = 3 is the elbow."
         },
         {
           "id": "A4.3.4-Q2",
@@ -1731,27 +1731,27 @@ window.IBCS_UNITS['A4'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "Support({A, B})",
-            "back": "Count(transactions containing BOTH A and B) / Total transactions."
+            "front": "Association Rule Mining",
+            "back": "Unsupervised discovery of `If A -> Then B` co-occurrence patterns in transactional datasets (e.g., market basket analysis)."
           },
           {
-            "front": "Confidence(A -> B)",
-            "back": "Count(A and B) / Count(A). Measures how often B appears in baskets that have A."
+            "front": "Support",
+            "back": "The proportion of all transactions containing an itemset: measures how frequently the combination appears overall."
           },
           {
-            "front": "Lift(A -> B) > 1 means...",
-            "back": "A and B occur together MORE often than random chance predicts\u2014a positive association!"
+            "front": "Confidence",
+            "back": "The conditional probability `P(B | A)`: how often `B` appears in transactions that already contain `A`."
           },
           {
-            "front": "Why use Apriori pruning?",
-            "back": "Testing all 2^N item combinations explodes exponentially; pruning infrequent subsets makes mining tractable."
+            "front": "Lift",
+            "back": "Ratio of observed co-occurrence to random independence; `Lift > 1` shows positive association, while `Lift < 1` shows negative association."
           }
         ],
         "mythbuster": [
           {
             "statement": "A rule with Lift = 1.0 indicates a strong causal link between the two items.",
             "isTrue": false,
-            "feedback": "False! Lift = 1.0 means the items are statistically independent\u2014co-occurring purely by chance."
+            "feedback": "False! Lift = 1.0 means the items are statistically independent—co-occurring purely by chance."
           },
           {
             "statement": "Confidence(A -> B) is always identical to Confidence(B -> A).",
@@ -1830,7 +1830,7 @@ window.IBCS_UNITS['A4'] = {
           "commandTerm": "Explain",
           "marks": 3,
           "prompt": "A supermarket finds the rule {Batteries} -> {Bananas} has Confidence = 0.80, yet Lift = 0.95. **Explain** why store managers should NOT create a Batteries+Bananas bundle based on Confidence alone.",
-          "hint": "Link high baseline popularity of Bananas -> inflated Confidence -> Lift < 1 means buying batteries actually makes banana purchase slightly LESS likely than chance.",
+          "hint": "Consider how a frequently bought everyday item inflates Confidence, and interpret what a Lift value below 1 reveals about the true relationship between the two items.",
           "rubric": [
             "1 mark: Confidence ignores how frequently the consequent (Bananas) appears across all baskets overall.",
             "1 mark: Because Bananas are bought in over 84% of all baskets anyway, almost any item gets high Confidence with Bananas by sheer coincidence.",
@@ -1851,7 +1851,7 @@ window.IBCS_UNITS['A4'] = {
             "1 mark: By setting a minimum Support threshold, the algorithm immediately prunes rare single items and pairs before ever constructing larger candidate sets.",
             "1 mark: Confidence and Lift are then computed only on the much smaller surviving set of frequent itemsets."
           ],
-          "modelAnswer": "Checking all possible item combinations across 10,000 products is computationally impossible due to exponential growth. The Apriori algorithm exploits the downward-closure property: if an itemset falls below a chosen minimum Support threshold, no larger superset containing it can ever be frequent. The algorithm builds candidate itemsets level by level\u2014starting from single items\u2014and immediately discards infrequent ones before expanding to pairs, triples, and larger groups. Only the surviving frequent itemsets are then evaluated for Confidence and Lift."
+          "modelAnswer": "Checking all possible item combinations across 10,000 products is computationally impossible due to exponential growth. The Apriori algorithm exploits the downward-closure property: if an itemset falls below a chosen minimum Support threshold, no larger superset containing it can ever be frequent. The algorithm builds candidate itemsets level by level—starting from single items—and immediately discards infrequent ones before expanding to pairs, triples, and larger groups. Only the surviving frequent itemsets are then evaluated for Confidence and Lift."
         }
       ]
     },
@@ -1905,20 +1905,20 @@ window.IBCS_UNITS['A4'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "5 Core Elements of RL",
-            "back": "Agent, Environment, State (S), Action (A), and Reward (R)."
+            "front": "RL Core Cycle",
+            "back": "An **agent** observes a **state**, picks an **action** via its **policy**, receives a **reward**, and transitions to a new state."
           },
           {
-            "front": "Epsilon-Greedy Strategy",
-            "back": "With probability epsilon pick a random action (explore); otherwise pick the highest-Q action (exploit)."
+            "front": "Exploration vs. Exploitation",
+            "back": "**Exploration** tries uncertain actions to discover better strategies; **exploitation** picks the highest-known reward action."
           },
           {
-            "front": "Discount Factor (Gamma) near 1 vs. 0",
-            "back": "Near 1 = farsighted planner valuing long-term goals; near 0 = myopic focus on immediate next-step rewards."
+            "front": "Discount Factor (γ)",
+            "back": "Weight in `[0, 1]` controlling foresight: low values prioritize immediate rewards, high values prioritize long-term cumulative gains."
           },
           {
-            "front": "Reward Shaping / Hacking Risk",
-            "back": "Agents maximize the literal reward signal\u2014poorly crafted rewards cause unintended loophole behaviour."
+            "front": "Q-Learning",
+            "back": "A model-free RL algorithm that iteratively updates state–action value estimates (`Q(s, a)`) toward optimal expected return."
           }
         ],
         "sequencer": {
@@ -2023,7 +2023,7 @@ window.IBCS_UNITS['A4'] = {
             "1 mark: The environment returns scalar feedback rewards (large positive reward for timely delivery, strong negative penalty for collisions, small negative step cost).",
             "1 mark: Across many episodes, the robot updates its value estimates / policy to maximize cumulative long-term reward, converging on safe shortest paths."
           ],
-          "modelAnswer": "The warehouse robot acts as an agent observing its current state\u2014such as aisle coordinates and obstacle sensor readings\u2014within the environment. It selects movement actions while balancing exploration of untried paths against exploitation of previously rewarding ones. After each action, the environment supplies a scalar reward: a large positive reward for parcel delivery, heavy penalties for collisions, and a small step penalty to encourage speed. Over repeated episodes, the agent updates its state-action value estimates so its policy converges on safe, time-efficient delivery routes."
+          "modelAnswer": "The warehouse robot acts as an agent observing its current state—such as aisle coordinates and obstacle sensor readings—within the environment. It selects movement actions while balancing exploration of untried paths against exploitation of previously rewarding ones. After each action, the environment supplies a scalar reward: a large positive reward for parcel delivery, heavy penalties for collisions, and a small step penalty to encourage speed. Over repeated episodes, the agent updates its state-action value estimates so its policy converges on safe, time-efficient delivery routes."
         }
       ]
     },
@@ -2046,7 +2046,7 @@ window.IBCS_UNITS['A4'] = {
           "Population of encoded candidate solutions (chromosomes/genes), e.g., bit strings or route permutations.",
           "Fitness Function scores how well each candidate solves the real-world objective (e.g., shortest route or zero timetable clashes).",
           "Selection favours fitter parents; Crossover recombines parent genes; Mutation flips occasional genes to maintain diversity and escape local optima.",
-          "Excels on giant combinatorial search spaces (timetabling, logistics routing, antenna design) \u2014 yields near-optimal solutions, not guaranteed mathematical perfection."
+          "Excels on giant combinatorial search spaces (timetabling, logistics routing, antenna design) — yields near-optimal solutions, not guaranteed mathematical perfection."
         ],
         "examTip": "Always explain WHY Mutation matters: without mutation, a population quickly turns into clones stuck on a mediocre local peak!",
         "vocab": [
@@ -2072,25 +2072,25 @@ window.IBCS_UNITS['A4'] = {
       "experiments": [
         "Click 'Step Generation' to watch a population of bit-strings evolve toward the hidden target pattern (or knapsack optimum).",
         "Set Mutation Rate to 0% and watch diversity collapse (premature convergence) before reaching max fitness.",
-        "Raise Mutation Rate to 40% and see evolution turn chaotic\u2014high-fitness solutions get scrambled!"
+        "Raise Mutation Rate to 40% and see evolution turn chaotic—high-fitness solutions get scrambled!"
       ],
       "practice": {
         "flashcards": [
           {
-            "front": "4 Core Genetic Operators",
-            "back": "Fitness Evaluation, Selection, Crossover (recombination), and Mutation."
+            "front": "Genetic Algorithm (GA)",
+            "back": "**Pros:** Finds strong near-optimal solutions in huge non-differentiable search spaces. **Cons:** No guarantee of the global optimum and computationally heavy."
           },
           {
-            "front": "Role of Elitism",
-            "back": "Copies the top 1\u20132 fittest chromosomes unchanged into the next generation so peak progress is never lost."
+            "front": "Fitness Function",
+            "back": "Objective scoring function that evaluates how well each candidate chromosome solves the target optimization problem."
           },
           {
-            "front": "Why use a GA instead of brute force?",
-            "back": "Combinatorial problems like scheduling 500 flights have more permutations than atoms in the universe\u2014GAs find great answers fast."
+            "front": "Selection & Crossover",
+            "back": "**Selection** favours higher-fitness parents; **crossover** recombines parent genes to produce offspring inheriting strong traits."
           },
           {
-            "front": "Major limitation of Genetic Algorithms",
-            "back": "Stochastic heuristic: does NOT guarantee finding the exact global optimum and can be sensitive to encoding/mutation tuning."
+            "front": "Mutation",
+            "back": "Introduces small random gene changes to maintain population diversity and prevent premature convergence to local optima."
           }
         ],
         "sequencer": {
@@ -2213,14 +2213,14 @@ window.IBCS_UNITS['A4'] = {
         "examPractice": true
       },
       "explainer": {
-        "intuition": "A single neuron is just a weighted vote plus a bias passed through a non-linear Activation Function (like ReLU or Sigmoid). Stack neurons into Input -> Hidden -> Output layers, and the network learns hierarchical features\u2014able to solve non-linear puzzles like XOR! During training, Backpropagation flows error backward from the output to tweak every weight.",
+        "intuition": "A single neuron is just a weighted vote plus a bias passed through a non-linear Activation Function (like ReLU or Sigmoid). Stack neurons into Input -> Hidden -> Output layers, and the network learns hierarchical features—able to solve non-linear puzzles like XOR! During training, Backpropagation flows error backward from the output to tweak every weight.",
         "keyPoints": [
           "Neuron math: z = sum(w_i * x_i) + b, then output a = activation(z).",
           "Without NON-LINEAR activation functions (ReLU, Sigmoid, Tanh), stacking 100 layers collapses into one plain linear equation!",
           "Forward propagation computes predictions layer-by-layer; Loss measures error; Backpropagation uses the chain rule + gradient descent to update weights.",
           "Deep multi-layer perceptrons (MLPs) model complex non-linear boundaries, at the cost of higher data/compute needs and lower interpretability ('black box')."
         ],
-        "examTip": "Love the classic XOR exam example: a single perceptron can only draw ONE straight line, so it CANNOT separate XOR\u2014adding just ONE hidden layer with non-linear activations solves it effortlessly!",
+        "examTip": "Love the classic XOR exam example: a single perceptron can only draw ONE straight line, so it CANNOT separate XOR—adding just ONE hidden layer with non-linear activations solves it effortlessly!",
         "vocab": [
           {
             "term": "Weight & Bias",
@@ -2249,20 +2249,20 @@ window.IBCS_UNITS['A4'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "Why are non-linear activation functions essential?",
-            "back": "Without them, any stack of linear layers simplifies mathematically to a single linear transformation\u2014unable to learn curved patterns like XOR."
+            "front": "Artificial Neural Network (ANN)",
+            "back": "Layered network of weighted connections and activation functions that learns complex non-linear mappings from data."
           },
           {
-            "front": "ReLU Activation Function",
-            "back": "f(z) = max(0, z). Fast to compute and helps reduce vanishing gradients in deep networks."
+            "front": "Non-Linear Activation (ReLU / Sigmoid)",
+            "back": "Prevents stacked linear layers from collapsing into a single linear function, enabling curved decision boundaries."
           },
           {
-            "front": "Forward Pass vs. Backpropagation",
-            "back": "Forward pass feeds inputs -> prediction; Backpropagation sends loss error backward to compute weight adjustments."
+            "front": "Backpropagation",
+            "back": "Applies the chain rule backward from output loss to compute exact error gradients for every weight in the network."
           },
           {
-            "front": "Why are ANNs called 'black boxes'?",
-            "back": "Knowledge is distributed across thousands/millions of numeric weights, making individual decisions hard for humans to audit."
+            "front": "Overfitting & Dropout",
+            "back": "Deep ANNs can memorize training noise; **dropout** randomly deactivates neurons during training to force resilient distributed features."
           }
         ],
         "sequencer": {
@@ -2278,7 +2278,7 @@ window.IBCS_UNITS['A4'] = {
         "matcher": [
           {
             "term": "Input Layer",
-            "def": "Receives raw scaled feature values\u2014one neuron per input feature."
+            "def": "Receives raw scaled feature values—one neuron per input feature."
           },
           {
             "term": "Hidden Layer",
@@ -2309,7 +2309,7 @@ window.IBCS_UNITS['A4'] = {
             "q": "Why can a single-layer perceptron NOT learn the XOR logic gate?",
             "options": [
               "XOR has 4 inputs",
-              "XOR is not linearly separable\u2014no single straight line separates its 1s from 0s",
+              "XOR is not linearly separable—no single straight line separates its 1s from 0s",
               "Perceptrons cannot multiply by 0",
               "XOR requires unsupervised learning"
             ],
@@ -2380,7 +2380,7 @@ window.IBCS_UNITS['A4'] = {
         "examPractice": true
       },
       "disabledReasons": {
-        "pythonLab": "Visual architecture topic\u2014slide real 3x3 kernels and Max-Pooling windows interactively in the CNN Lab!"
+        "pythonLab": "Visual architecture topic—slide real 3x3 kernels and Max-Pooling windows interactively in the CNN Lab!"
       },
       "explainer": {
         "intuition": "Feeding a 1000x1000 colour photo directly into a dense ANN would create BILLIONS of weights and lose track of which pixels sit next to each other! CNNs solve this by sliding tiny shared 3x3 Filters (Kernels) across the image to build Feature Maps, shrinking them with Pooling layers, and stacking layers so early layers see edges, middle layers see shapes/eyes, and deep layers recognize whole objects.",
@@ -2419,20 +2419,20 @@ window.IBCS_UNITS['A4'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "Why not feed raw 4K photos into a standard Dense ANN?",
-            "back": "Flattening destroys 2D spatial proximity and explodes weight count into billions, causing severe overfitting."
+            "front": "Convolutional Neural Network (CNN)",
+            "back": "A deep architecture using sliding shared filters to extract spatial hierarchies from grid-like inputs such as images."
           },
           {
-            "front": "What does a Convolution Kernel learn?",
-            "back": "Its numeric weights are learned via backpropagation\u2014not hand-coded\u2014to detect useful visual patterns."
+            "front": "Convolutional Kernel / Filter",
+            "back": "A small learnable weight matrix slid across an image to detect local spatial patterns (edges, textures, parts) with far fewer weights than dense layers."
           },
           {
-            "front": "Two benefits of Max Pooling",
-            "back": "1) Shrinks spatial dimensions & compute cost; 2) Adds local translation invariance."
+            "front": "Pooling Layer (Max / Average)",
+            "back": "**Pros:** Downsamples feature maps, cuts compute, and adds slight translation invariance. **Cons:** Discards fine spatial position detail."
           },
           {
-            "front": "Spatial Feature Hierarchy in CNNs",
-            "back": "Layer 1: edges/gradients -> Layer 2: corners/textures -> Deeper layers: object parts & full objects."
+            "front": "Feature Hierarchy",
+            "back": "Early CNN layers detect simple edges and colours; deeper layers combine them into shapes and full recognizable objects."
           }
         ],
         "sequencer": {
@@ -2550,7 +2550,7 @@ window.IBCS_UNITS['A4'] = {
           "Core trade-offs: Complexity vs. Interpretability, Accuracy vs. Latency/Energy, Small Data (classical ML / transfer learning) vs. Massive Data (deep learning).",
           "Ensemble methods (Random Forests, Gradient Boosting) often win on structured tabular datasets while CNNs dominate raw images."
         ],
-        "examTip": "When an IB question asks you to recommend or compare models, ALWAYS anchor EVERY point to the scenario's constraints\u2014data type (tabular vs image), sample size, latency budget, and explainability!",
+        "examTip": "When an IB question asks you to recommend or compare models, ALWAYS anchor EVERY point to the scenario's constraints—data type (tabular vs image), sample size, latency budget, and explainability!",
         "vocab": [
           {
             "term": "Baseline Model",
@@ -2579,20 +2579,20 @@ window.IBCS_UNITS['A4'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "Why build a simple Baseline Model first?",
-            "back": "Sets a quick reference benchmark; if a complex neural net barely beats logistic regression, the extra complexity isn't justified."
+            "front": "Baseline Model",
+            "back": "A fast, simple reference model built first to set a minimum performance benchmark before investing in complex architectures."
           },
           {
-            "front": "Best model family for small/medium tabular business data?",
-            "back": "Logistic/Linear Regression, Decision Trees, or Tree Ensembles (Random Forest)\u2014fast, accurate, interpretable."
+            "front": "Bias–Variance Trade-Off",
+            "back": "**High bias** underfits by oversimplifying; **high variance** overfits training noise—good model selection balances both."
           },
           {
-            "front": "Best model family for raw image classification?",
-            "back": "Convolutional Neural Networks (CNNs), ideally fine-tuned via transfer learning if images are scarce."
+            "front": "Interpretability vs. Accuracy",
+            "back": "Linear models and shallow trees offer clear auditability in high-stakes domains, whereas deep networks often trade transparency for accuracy."
           },
           {
-            "front": "Accuracy vs. Interpretability trade-off",
-            "back": "Deep networks often edge out accuracy on complex data, while linear models and pruned trees offer auditable reasoning."
+            "front": "Deployment Constraints",
+            "back": "Real-world model choice weighs inference latency, memory footprint, training cost, and data volume alongside test accuracy."
           }
         ],
         "sortIt": {
@@ -2653,7 +2653,7 @@ window.IBCS_UNITS['A4'] = {
             "options": [
               "Model B because 92% > 91%",
               "Model A because it satisfies both the 20 ms latency SLA and legal explainability with near-identical F1",
-              "Neither\u2014use K-Means clustering",
+              "Neither—use K-Means clustering",
               "Both running in parallel"
             ],
             "answerIndex": 1,
@@ -2702,12 +2702,12 @@ window.IBCS_UNITS['A4'] = {
           "prompt": "A healthcare clinic compares a 90% F1 Pruned Decision Tree against a 93% F1 Deep Neural Network for antibiotic recommendations. **Explain** two factors beyond F1-score that favour choosing the Decision Tree.",
           "hint": "Give TWO distinct non-accuracy factors (e.g., clinical interpretability/trust + small-data/hardware efficiency) with clear reasoning.",
           "rubric": [
-            "1 mark: Factor 1 \u2014 High interpretability / explainability.",
-            "1 mark: Reason \u2014 Clinicians can audit exact if/else decision paths to verify medical safety and meet regulatory accountability.",
-            "1 mark: Factor 2 \u2014 Lower compute/data requirements (or faster local edge deployment & easier updating).",
-            "1 mark: Reason \u2014 Pruned trees run cheaply on standard clinic CPUs and generalize better when labelled patient records are modest."
+            "1 mark: Factor 1 — High interpretability / explainability.",
+            "1 mark: Reason — Clinicians can audit exact if/else decision paths to verify medical safety and meet regulatory accountability.",
+            "1 mark: Factor 2 — Lower compute/data requirements (or faster local edge deployment & easier updating).",
+            "1 mark: Reason — Pruned trees run cheaply on standard clinic CPUs and generalize better when labelled patient records are modest."
           ],
-          "modelAnswer": "First, a pruned Decision Tree offers high interpretability: doctors can directly inspect each threshold rule to confirm medical soundness, satisfy legal accountability, and communicate clearly with patients\u2014whereas a deep neural network operates as an opaque black box. Second, Decision Trees require far less training data and compute, allowing reliable, fast deployment on standard clinic hardware without specialized GPUs."
+          "modelAnswer": "First, a pruned Decision Tree offers high interpretability: doctors can directly inspect each threshold rule to confirm medical soundness, satisfy legal accountability, and communicate clearly with patients—whereas a deep neural network operates as an opaque black box. Second, Decision Trees require far less training data and compute, allowing reliable, fast deployment on standard clinic hardware without specialized GPUs."
         },
         {
           "id": "A4.3.10-Q3",
@@ -2740,17 +2740,17 @@ window.IBCS_UNITS['A4'] = {
         "examPractice": true
       },
       "disabledReasons": {
-        "pythonLab": "Ethics & fairness auditing topic\u2014run demographic bias audits in the Fairness Simulator instead!"
+        "pythonLab": "Ethics & fairness auditing topic—run demographic bias audits in the Fairness Simulator instead!"
       },
       "explainer": {
-        "intuition": "Algorithms don't magically become neutral just because they run in code! If historical hiring or policing data contains human bias, an ML model learns\u2014and scales\u2014that exact bias at machine speed. Removing 'gender' or 'ethnicity' isn't enough either, because Proxy Variables (like postcode or school name) quietly smuggle it right back in.",
+        "intuition": "Algorithms don't magically become neutral just because they run in code! If historical hiring or policing data contains human bias, an ML model learns—and scales—that exact bias at machine speed. Removing 'gender' or 'ethnicity' isn't enough either, because Proxy Variables (like postcode or school name) quietly smuggle it right back in.",
         "keyPoints": [
           "Bias sources: Historical Bias (prejudiced past decisions), Representation/Sampling Bias (under-represented groups), and Proxy Variables (postcode encoding ethnicity/income).",
           "Transparency & Explainability: affected citizens deserve to know WHY an automated system rejected their loan, visa, or university application.",
-          "Accountability: when an autonomous ML system harms someone, who is legally and morally responsible\u2014developer, data curator, or deploying organization?",
+          "Accountability: when an autonomous ML system harms someone, who is legally and morally responsible—developer, data curator, or deploying organization?",
           "Human-in-the-loop governance, diverse dataset auditing, and fairness metrics (equal false-positive / false-negative rates across groups) mitigate harm."
         ],
-        "examTip": "Strong IB Ethics answers ALWAYS name concrete mechanisms ('proxy variable', 'feedback loop', 'representation bias') and examine multiple stakeholders\u2014never write vague 'AI could be bad' paragraphs!",
+        "examTip": "Strong IB Ethics answers ALWAYS name concrete mechanisms ('proxy variable', 'feedback loop', 'representation bias') and examine multiple stakeholders—never write vague 'AI could be bad' paragraphs!",
         "vocab": [
           {
             "term": "Proxy Variable",
@@ -2773,26 +2773,26 @@ window.IBCS_UNITS['A4'] = {
       "simId": "A4.4.1",
       "experiments": [
         "Run the AI Hiring Auditor with 'Historical Skew' ON and observe Group B's acceptance rate collapse even with identical qualifications!",
-        "Uncheck 'Include Gender Column' while leaving 'Include Postcode / Club Proxy' ON\u2014notice how bias barely budges!",
+        "Uncheck 'Include Gender Column' while leaving 'Include Postcode / Club Proxy' ON—notice how bias barely budges!",
         "Activate 'Balanced Sampling + Blinded Audit + Human Review' to restore fair parity across groups."
       ],
       "practice": {
         "flashcards": [
           {
-            "front": "Why doesn't simply deleting 'Gender' eliminate hiring bias?",
-            "back": "Correlated proxy variables (clubs, phrasing, postcodes, employment gaps) let the model reconstruct the hidden attribute."
+            "front": "Algorithmic Bias",
+            "back": "Systematic, unfair errors produced when models inherit skewed historical data, unrepresentative sampling, or flawed target labels."
           },
           {
-            "front": "Predictive Policing Feedback Loop",
-            "back": "Over-policing Area A generates more recorded arrests in Area A -> model predicts more crime in Area A -> even more police sent there!"
+            "front": "Proxy Variables",
+            "back": "Seemingly neutral attributes (like postcode) strongly correlated with protected traits, allowing bias to persist even after sensitive columns are removed."
           },
           {
-            "front": "Accountability Gap",
-            "back": "Difficulty assigning clear legal/ethical responsibility across dataset creators, model engineers, and deploying institutions."
+            "front": "Transparency & Explainability",
+            "back": "The ability to inspect and communicate how an ML system reached a decision so affected people can audit or contest it."
           },
           {
-            "front": "Fairness Audit",
-            "back": "Evaluating Precision, Recall, and False Positive Rates separately across demographic subgroups before deployment."
+            "front": "Accountability in ML",
+            "back": "Establishing clear human and organizational responsibility for auditing, monitoring, and redressing harmful automated decisions."
           }
         ],
         "mythbuster": [
@@ -2892,9 +2892,9 @@ window.IBCS_UNITS['A4'] = {
           "prompt": "A city police department proposes deploying a machine learning system trained on 15 years of historical arrest records to allocate daily patrol routes. **Discuss** the ethical implications of this deployment.",
           "hint": "Remember Discuss = balanced, multi-angle review! Potential benefits (efficiency, objective resource planning) vs serious ethical risks (historical bias, feedback loops, accountability/privacy) + clear supported conclusion.",
           "rubric": [
-            "1-2 marks: Potential benefits \u2014 Faster analysis of large crime logs, optimized patrol allocation under tight budgets, potential reduction in ad-hoc individual officer bias.",
-            "1-2 marks: Bias & feedback loop risks \u2014 Historical arrest records reflect past policing patterns rather than true crime rates; sending more patrols to flagged areas generates more arrests, creating a self-reinforcing discriminatory feedback loop.",
-            "1-2 marks: Accountability, transparency & rights \u2014 Opaque risk scores erode community trust and due process; clear conclusion arguing such systems require strict independent bias audits, transparency, and community oversight\u2014or should not rely on arrest history alone."
+            "1-2 marks: Potential benefits — Faster analysis of large crime logs, optimized patrol allocation under tight budgets, potential reduction in ad-hoc individual officer bias.",
+            "1-2 marks: Bias & feedback loop risks — Historical arrest records reflect past policing patterns rather than true crime rates; sending more patrols to flagged areas generates more arrests, creating a self-reinforcing discriminatory feedback loop.",
+            "1-2 marks: Accountability, transparency & rights — Opaque risk scores erode community trust and due process; clear conclusion arguing such systems require strict independent bias audits, transparency, and community oversight—or should not rely on arrest history alone."
           ],
           "modelAnswer": "Proponents argue predictive patrol models can process 15 years of incident logs far faster than human planners, helping stretched departments allocate limited resources more systematically. However, relying on historical arrest records introduces severe ethical hazards: arrest counts measure where police previously patrolled rather than actual crime prevalence. Sending extra patrols to historically over-policed neighbourhoods leads to more stops and arrests, feeding back into the dataset in a self-reinforcing discriminatory feedback loop. Furthermore, opaque risk algorithms make accountability unclear and can infringe citizens' rights to equal treatment and privacy. Consequently, while data analytics may aid logistics, deploying arrest-trained predictive policing without independent fairness audits, transparent criteria, and strict human/community oversight risks legitimizing systemic bias under a veneer of mathematical objectivity."
         }
@@ -2914,14 +2914,14 @@ window.IBCS_UNITS['A4'] = {
         "examPractice": true
       },
       "disabledReasons": {
-        "pythonLab": "Societal & emerging-tech ethics topic\u2014weigh trade-offs in the Societal Impact Balance Lab!"
+        "pythonLab": "Societal & emerging-tech ethics topic—weigh trade-offs in the Societal Impact Balance Lab!"
       },
       "explainer": {
-        "intuition": "Computing no longer sits inside a desktop tower\u2014it's in our pockets, doorbells, classrooms, VR headsets, and future quantum labs. Because technology outpaces laws, ethical guidelines must be continually reassessed to protect privacy, digital equity, human autonomy, security, and environmental sustainability.",
+        "intuition": "Computing no longer sits inside a desktop tower—it's in our pockets, doorbells, classrooms, VR headsets, and future quantum labs. Because technology outpaces laws, ethical guidelines must be continually reassessed to protect privacy, digital equity, human autonomy, security, and environmental sustainability.",
         "keyPoints": [
           "Pervasive AI & Generative Models: deepfakes/misinformation, copyright & creative ownership, job displacement, and massive data-centre energy/water footprints.",
           "AR / VR & Ubiquitous Sensors: continuous biometric/eye-tracking surveillance, blurred reality, and psychological addiction risks.",
-          "Quantum Computing: promises breakthroughs in drug discovery, yet threatens current public-key encryption ('harvest now, decrypt later')\u2014driving Post-Quantum Cryptography.",
+          "Quantum Computing: promises breakthroughs in drug discovery, yet threatens current public-key encryption ('harvest now, decrypt later')—driving Post-Quantum Cryptography.",
           "Digital Divide & Continuous Reassessment: unequal access widens socioeconomic gaps; static one-time laws go stale fast."
         ],
         "examTip": "Connect the 2027 syllabus keywords directly: Quantum Computing (breaking RSA encryption), AR/VR (biometric privacy), Pervasive AI (equity, jobs, deepfakes, energy), and Continuous Ethical Reassessment!",
@@ -2953,20 +2953,20 @@ window.IBCS_UNITS['A4'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "Why must ethical guidelines be continually reassessed?",
-            "back": "Rapid leaps (deepfakes, biometric AR, quantum threats) create risks that older laws never anticipated."
+            "front": "Informed Consent & Data Privacy",
+            "back": "Users must clearly understand what personal data is collected, why it is processed, and retain meaningful control to opt out."
           },
           {
-            "front": "Quantum Computing's major security risk",
-            "back": "Powerful quantum computers could break widely used public-key encryption (e.g., RSA), threatening banking and medical secrecy."
+            "front": "Automation & Labour Impact",
+            "back": "**Pros:** Boosts safety, efficiency, and accessibility. **Cons:** Displaces routine jobs and widens inequality without reskilling."
           },
           {
-            "front": "Unique privacy risk of AR/VR headsets",
-            "back": "Captures intimate real-time biometric signals\u2014eye gaze, pupil dilation, voice, and 3D room scans\u2014plus bystanders."
+            "front": "Evolving Ethical Guidelines",
+            "back": "Governance frameworks must be continuously updated because rapid advances (e.g., deepfakes, autonomous agents) create unforeseen risks."
           },
           {
-            "front": "Environmental footprint of pervasive AI",
-            "back": "Training and serving massive AI models consumes huge amounts of electricity and cooling water in data centres."
+            "front": "Environmental Footprint of AI",
+            "back": "Training and serving frontier models consume substantial electricity and cooling water, creating sustainability trade-offs."
           }
         ],
         "sortIt": {
@@ -3077,7 +3077,7 @@ window.IBCS_UNITS['A4'] = {
             "1 mark: Static guidelines quickly become outdated, leaving legal loopholes that expose privacy, security, and human rights.",
             "1 mark: Continual reassessment allows societies to adapt safeguards proportionally while preserving beneficial innovation."
           ],
-          "modelAnswer": "Computing technologies evolve rapidly, producing capabilities\u2014such as convincing synthetic deepfakes, ubiquitous biometric AR sensors, and future quantum cryptanalysis\u2014that older regulations never anticipated. If ethical frameworks remain static, dangerous accountability and privacy gaps widen before harms can be contained. Continual reassessment keeps safeguards aligned with real-world impacts while still encouraging responsible innovation."
+          "modelAnswer": "Computing technologies evolve rapidly, producing capabilities—such as convincing synthetic deepfakes, ubiquitous biometric AR sensors, and future quantum cryptanalysis—that older regulations never anticipated. If ethical frameworks remain static, dangerous accountability and privacy gaps widen before harms can be contained. Continual reassessment keeps safeguards aligned with real-world impacts while still encouraging responsible innovation."
         },
         {
           "id": "A4.4.2-Q3",
@@ -3087,11 +3087,11 @@ window.IBCS_UNITS['A4'] = {
           "prompt": "**To what extent** do the societal benefits of integrating pervasive AI assistants into everyday life outweigh the associated risks to privacy and equity?",
           "hint": "Remember 'To what extent': weigh BOTH sides with concrete evidence (accessibility/productivity/health vs surveillance/digital divide/job shifts/energy) and explicitly state HOW FAR you agree!",
           "rubric": [
-            "1-2 marks: Benefits \u2014 Major productivity gains, 24/7 personalized tutoring/healthcare triage, transformative accessibility tools (live captioning, vision aids) for people with disabilities.",
-            "1-2 marks: Privacy & Equity Risks \u2014 Always-listening assistants harvest intimate behavioural data; subscription paywalls widen the digital divide; automation displaces routine jobs; energy/environmental strain.",
-            "1-2 marks: Clear, nuanced 'to what extent' judgment \u2014 Benefits outweigh risks ONLY to a conditional/moderate extent: strong privacy-by-design (e.g., edge processing), affordable public access, and enforceable regulation are essential."
+            "1-2 marks: Benefits — Major productivity gains, 24/7 personalized tutoring/healthcare triage, transformative accessibility tools (live captioning, vision aids) for people with disabilities.",
+            "1-2 marks: Privacy & Equity Risks — Always-listening assistants harvest intimate behavioural data; subscription paywalls widen the digital divide; automation displaces routine jobs; energy/environmental strain.",
+            "1-2 marks: Clear, nuanced 'to what extent' judgment — Benefits outweigh risks ONLY to a conditional/moderate extent: strong privacy-by-design (e.g., edge processing), affordable public access, and enforceable regulation are essential."
           ],
-          "modelAnswer": "Pervasive AI assistants deliver substantial everyday benefits, including real-time accessibility support for users with visual or hearing impairments, faster administrative productivity, and broadened access to personalized tutoring and health guidance. However, deep daily integration carries steep costs: always-on assistants encourage pervasive data harvesting that threatens individual privacy, premium AI tiers risk widening socioeconomic equity gaps, routine white-collar roles face displacement, and large-scale inference increases energy demand. Overall, the benefits outweigh the risks only to a conditional extent\u2014specifically where strong safeguards such as local edge privacy, transparent data governance, and equitable public access are actively enforced so convenience does not come at the expense of fundamental rights."
+          "modelAnswer": "Pervasive AI assistants deliver substantial everyday benefits, including real-time accessibility support for users with visual or hearing impairments, faster administrative productivity, and broadened access to personalized tutoring and health guidance. However, deep daily integration carries steep costs: always-on assistants encourage pervasive data harvesting that threatens individual privacy, premium AI tiers risk widening socioeconomic equity gaps, routine white-collar roles face displacement, and large-scale inference increases energy demand. Overall, the benefits outweigh the risks only to a conditional extent—specifically where strong safeguards such as local edge privacy, transparent data governance, and equitable public access are actively enforced so convenience does not come at the expense of fundamental rights."
         }
       ]
     }

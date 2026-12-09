@@ -62,19 +62,19 @@ window.IBCS_UNITS['B3'] = {
         "flashcards": [
           {
             "front": "Class vs. Object",
-            "back": "A class is the blueprint defining structure and behaviour; an object is a live instance created from that blueprint in memory."
+            "back": "A **class** is the blueprint defining attributes and methods; an **object** is a concrete runtime instance holding actual state."
           },
           {
-            "front": "Parallel List Risk (Procedural)",
-            "back": "Sorting or deleting an item from one list without updating every companion list silently corrupts entity records."
+            "front": "Object-Oriented Programming (OOP)",
+            "back": "**Pros:** Modularity, code reuse, and easier maintenance in large teams. **Cons:** Higher memory overhead and steeper upfront design complexity."
           },
           {
-            "front": "When OOP Excels",
-            "back": "Large, evolving, multi-developer systems modelling many interacting real-world entities (games, banking, airline booking)."
+            "front": "State & Behaviour",
+            "back": "**State** is the current data stored in an object's attributes; **behaviour** is the set of methods that inspect or modify that state."
           },
           {
-            "front": "When OOP Is Overkill",
-            "back": "Tiny one-off automation scripts, simple data transformations, or memory-constrained embedded firmware."
+            "front": "OOP vs. Procedural Programming",
+            "back": "OOP bundles data and methods inside objects, whereas procedural programming keeps data and functions separate."
           }
         ],
         "sortIt": {
@@ -267,20 +267,20 @@ window.IBCS_UNITS['B3'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "Top, Middle & Bottom UML Compartments",
-            "back": "Top: Class Name. Middle: Attributes (visibility name: type). Bottom: Methods (visibility name(params): returnType)."
+            "front": "UML Class Diagram",
+            "back": "A standardized 3-compartment blueprint showing **Class Name** (top), **Attributes** (middle), and **Methods** (bottom)."
           },
           {
-            "front": "UML `+`, `-`, `#` Symbols",
-            "back": "`+` = Public, `-` = Private, `#` = Protected."
+            "front": "UML Visibility Markers",
+            "back": "`+` denotes **public** access, `-` denotes **private** access, and `#` denotes **protected** access."
           },
           {
-            "front": "Underlined Member in UML",
-            "back": "Indicates a static (class-level) variable or static method shared across all instances."
+            "front": "Separation of Concerns",
+            "back": "Assigning each class one cohesive responsibility so changes in one module rarely break unrelated parts of the system."
           },
           {
-            "front": "Noun-Verb Analysis",
-            "back": "Scanning a problem specification so key nouns become classes/attributes and key verbs become methods."
+            "front": "Class Responsibility Design",
+            "back": "Modeling real-world nouns as classes, properties as attributes, and actions as methods before writing code."
           }
         ],
         "matcher": [
@@ -460,20 +460,20 @@ window.IBCS_UNITS['B3'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "Where is a Class (Static) Variable defined in Python?",
-            "back": "Directly inside the `class` body, outside `__init__`, and without `self.` (e.g., `bonus1 = 300000`)."
+            "front": "Instance Variable (Non-Static)",
+            "back": "An attribute bound to `self` inside `__init__`, giving every object its own independent copy in memory."
           },
           {
-            "front": "Can a `@staticmethod` read `self._balance`?",
-            "back": "No! A static method receives no `self` reference because it belongs to the class, not a particular instance."
+            "front": "Class Variable (Static)",
+            "back": "An attribute defined directly on the class body and shared across all instances (e.g., an active object counter)."
           },
           {
-            "front": "When should you choose a static variable over an instance variable?",
-            "back": "When a single value must be shared consistently across all objects—such as a company tax rate, shared threshold, or object counter."
+            "front": "Static Method (`@staticmethod`)",
+            "back": "A utility method inside a class that takes neither `self` nor `cls` and cannot directly access instance state."
           },
           {
-            "front": "Python Shadowing Trap",
-            "back": "Assigning `obj.class_var = X` creates a NEW instance attribute on `obj` only; use `ClassName.class_var = X` to update all instances."
+            "front": "Class Method (`@classmethod`)",
+            "back": "A method receiving `cls` as its first parameter to inspect or modify shared class-level state or act as an alternate constructor."
           }
         ],
         "sortIt": {
@@ -659,20 +659,20 @@ window.IBCS_UNITS['B3'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "Role of `__init__(self, ...)`",
-            "back": "Initializes a newly created object's attributes so it starts life in a valid, predictable state."
+            "front": "Instantiation",
+            "back": "Creating a concrete object in memory from a class blueprint and automatically invoking its constructor."
           },
           {
-            "front": "What does `self` represent?",
-            "back": "A reference to the specific object instance currently executing the constructor or method."
+            "front": "Constructor (`__init__`)",
+            "back": "Special method executed automatically on object creation to initialize an instance's starting attributes."
           },
           {
-            "front": "What does `a = Drone('D1'); b = a` do in memory?",
-            "back": "Creates ONE `Drone` object on the Heap; both `a` and `b` store references pointing to that same object (aliasing)."
+            "front": "`self` Reference",
+            "back": "The implicit first parameter of an instance method pointing to the specific object currently invoking that method."
           },
           {
-            "front": "Default Constructor Parameters in Python",
-            "back": "Giving parameters defaults like `def __init__(self, id, max_kg=5.0):` lets callers omit optional arguments cleanly."
+            "front": "Object References & Aliasing",
+            "back": "Assigning one object variable to another copies the memory reference, so mutating through either alias alters the same object."
           }
         ],
         "sequencer": {
@@ -844,20 +844,20 @@ window.IBCS_UNITS['B3'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "Encapsulation vs. Information Hiding",
-            "back": "Encapsulation bundles data and methods in one class; information hiding restricts direct external access to internal members."
+            "front": "Encapsulation",
+            "back": "Bundling an object's data and operating methods into a single unit while restricting direct external interference."
           },
           {
-            "front": "IB Python Private Attribute Convention",
-            "back": "A single leading underscore (`self._balance`, `self._email`) signals that an attribute is private to the class."
+            "front": "Information Hiding",
+            "back": "Concealing internal implementation details behind a controlled public interface so internal changes do not break callers."
           },
           {
-            "front": "Role of a Validated Setter / Mutator",
-            "back": "Intercepts updates to check rules (e.g., `amount > 0`) before changing private state, preserving data integrity."
+            "front": "Getters & Setters",
+            "back": "**Pros:** Enforce validation rules and protect invariants. **Cons:** Add boilerplate if used needlessly on trivial fields."
           },
           {
-            "front": "How to Make a Read-Only Attribute in Python",
-            "back": "Store it as `self._id` and expose ONLY a `@property` getter (or `get_id()`) with no setter method."
+            "front": "Python Access Conventions",
+            "back": "Single underscore `_attr` signals protected/internal use by convention; double underscore `__attr` triggers name mangling."
           }
         ],
         "matcher": [
@@ -969,7 +969,7 @@ window.IBCS_UNITS['B3'] = {
           "commandTerm": "Construct",
           "marks": 4,
           "prompt": "A `Thermostat` class has a private attribute `self._temp` (float, in °C) that must always remain between `10.0` and `30.0` inclusive. **Construct** the Python constructor `__init__(self, initial_temp)` and a public mutator `set_temp(self, new_temp)` that enforces this safe range and returns `True` if updated or `False` if rejected.",
-          "hint": "Initialize `self._temp` safely in `__init__` (clamping or defaulting to a valid value like `20.0`), then validate `10.0 <= new_temp <= 30.0` in `set_temp`.",
+          "hint": "Validate and initialize the internal temperature attribute safely in `__init__`, expose a getter, and enforce bounds inside the setter before mutating state.",
           "rubric": [
             "1 mark: Correct `class Thermostat:` and `def __init__(self, initial_temp):` using private naming `self._temp`.",
             "1 mark: Constructor ensures `self._temp` starts in a valid range (e.g., sets default `20.0` or clamps if `initial_temp` is out of range).",
@@ -1036,20 +1036,20 @@ window.IBCS_UNITS['B3'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "What relationship does Inheritance represent?",
-            "back": "An 'is-a' hierarchical relationship (e.g., an `ElectricCar` IS-A `Vehicle`). UML arrow: solid line with hollow triangle pointing to the parent."
+            "front": "Inheritance (`is-a`)",
+            "back": "A mechanism allowing a subclass to acquire attributes and methods from a superclass and extend them with specialized features."
           },
           {
-            "front": "Why call `super().__init__(...)` inside a subclass constructor?",
-            "back": "To delegate initialization of inherited parent attributes to the parent's constructor, avoiding duplicated setup code."
+            "front": "`super()` Keyword",
+            "back": "Calls a method (commonly `__init__`) on the parent superclass to reuse initialization logic without duplication."
           },
           {
-            "front": "`protected` vs. `private` under Inheritance",
-            "back": "`protected` members can be accessed directly inside subclasses; `private` members are restricted to the declaring class only (subclasses must use getters/setters)."
+            "front": "Inheritance Trade-Offs",
+            "back": "**Pros:** Eliminates duplicate code and models natural hierarchies. **Cons:** Tightly couples subclasses to parent changes (fragile base class)."
           },
           {
-            "front": "`default` (Package-Private) Access",
-            "back": "Accessible to classes inside the same package/module namespace, but NOT accessible to subclasses or external classes in a different package."
+            "front": "Protected Access in Hierarchies",
+            "back": "Allows subclasses to read or extend inherited internal members while discouraging direct access from outside the hierarchy."
           }
         ],
         "matcher": [
@@ -1159,7 +1159,7 @@ window.IBCS_UNITS['B3'] = {
           "commandTerm": "Construct",
           "marks": 4,
           "prompt": "A parent class `Staff` has constructor `__init__(self, name, base_salary)` storing `self._name` and `self._base_salary`, and a method `get_pay(self)` returning `self._base_salary`. **Construct** a Python subclass `Manager(Staff)` that takes `(self, name, base_salary, bonus)`, calls the parent constructor via `super()`, stores `self._bonus`, and defines `get_annual_package(self)` returning `(self._base_salary * 12) + self._bonus`.",
-          "hint": "Check every required identifier: `class Manager(Staff):`, `super().__init__(name, base_salary)`, `self._bonus = bonus`, and `get_annual_package(self)`.",
+          "hint": "Check the class hierarchy syntax, delegate shared attribute setup to the parent constructor, initialize the subclass-specific attribute, and override the salary calculation method.",
           "rubric": [
             "1 mark: Correct subclass header `class Manager(Staff):`.",
             "1 mark: Constructor signature `def __init__(self, name, base_salary, bonus):` calling `super().__init__(name, base_salary)`.",
@@ -1226,20 +1226,20 @@ window.IBCS_UNITS['B3'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "Method Overriding vs. Method Overloading",
-            "back": "Overriding: child redefines parent method with SAME signature (dynamic/runtime). Overloading: same method name with DIFFERENT parameter lists (static/compile-time)."
+            "front": "Polymorphism",
+            "back": "The ability for different classes to respond to the same method call with their own specialized behaviour at runtime."
           },
           {
-            "front": "How Python Handles Static-Style Overloading",
-            "back": "Python does not keep multiple methods with the same name in one class; instead it uses default parameter values (`urgent=False`), `*args`, or `functools.singledispatch`."
+            "front": "Method Overriding",
+            "back": "Redefining a superclass method in a subclass with the same signature to provide specialized runtime behaviour."
           },
           {
-            "front": "Why Dynamic Polymorphism Improves Extensibility",
-            "back": "New subclasses can be dropped into existing collections and loops without modifying caller code or adding new `if/elif` type checks."
+            "front": "Method Overloading",
+            "back": "Defining multiple methods with the same name but different parameter lists (supported statically in Java/C++, emulated via defaults in Python)."
           },
           {
-            "front": "Efficiency Advantage of Static Polymorphism",
-            "back": "Because the exact method target is bound at compile time (early binding), it avoids the slight runtime lookup overhead of dynamic dispatch."
+            "front": "Dynamic Dispatch",
+            "back": "Runtime resolution that selects which overridden method executes based on the actual object type rather than the variable reference."
           }
         ],
         "sortIt": {
@@ -1430,20 +1430,20 @@ window.IBCS_UNITS['B3'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "Can you instantiate an Abstract Class directly?",
-            "back": "No! Abstract classes are incomplete contracts (`TypeError` in Python / compile error in Java); only concrete subclasses that implement every abstract method can be instantiated."
+            "front": "Abstract Class",
+            "back": "An incomplete base class containing one or more abstract methods that cannot be instantiated directly."
+          },
+          {
+            "front": "Abstract Method (`@abstractmethod`)",
+            "back": "A method signature declared without implementation that every concrete subclass is contractually forced to override."
+          },
+          {
+            "front": "Interface / Contract",
+            "back": "A specification of required method signatures guaranteeing that implementing classes support a common set of operations."
           },
           {
             "front": "Abstraction vs. Encapsulation",
-            "back": "Abstraction hides implementation complexity behind a clean interface ('what' it does); Encapsulation bundles data & methods and restricts access ('protecting state')."
-          },
-          {
-            "front": "How do you declare an abstract class in Python?",
-            "back": "Import `ABC` and `abstractmethod` from `abc`, inherit `class MyBase(ABC):`, and decorate required methods with `@abstractmethod`."
-          },
-          {
-            "front": "Can an abstract class contain concrete (implemented) methods?",
-            "back": "Yes! Abstract classes commonly hold shared concrete helpers (like `log_reading()`) alongside `@abstractmethod` contracts."
+            "back": "**Abstraction** hides design complexity by exposing only *what* an object does; **encapsulation** restricts direct access to *how* its state is stored."
           }
         ],
         "mythbuster": [
@@ -1627,20 +1627,20 @@ window.IBCS_UNITS['B3'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "UML Symbol for Aggregation vs. Composition",
-            "back": "Aggregation = hollow/unfilled diamond (`◇──`) on the container. Composition = solid/filled diamond (`◆──`) on the container."
+            "front": "Aggregation (Hollow Diamond)",
+            "back": "A weak `has-a` relationship where contained objects can exist independently even if the container is destroyed."
           },
           {
-            "front": "The Deletion (Lifecycle) Test",
-            "back": "Delete the whole: if the parts survive independently -> Aggregation. If the parts are destroyed too -> Composition."
+            "front": "Composition (Filled Diamond)",
+            "back": "A strong `owns-a` relationship where part objects share the container's lifecycle and are destroyed when it is destroyed."
           },
           {
-            "front": "Code Pattern Hint: Aggregation vs. Composition",
-            "back": "Aggregation receives existing component objects via parameters; Composition instantiates component objects directly inside the container's `__init__`."
+            "front": "Composition over Inheritance",
+            "back": "**Pros:** Looser coupling and runtime flexibility to swap components. **Cons:** Requires forwarding boilerplate methods to delegate behaviour."
           },
           {
-            "front": "Why 'Favour Composition Over Inheritance'?",
-            "back": "Composition lets you assemble and swap component behaviours cleanly at runtime without creating brittle, deep inheritance chains."
+            "front": "UML Multiplicity",
+            "back": "Labels on relationship ends (such as `1`, `0..*`, or `1..*`) specifying how many instances of one class link to another."
           }
         ],
         "sortIt": {
@@ -1751,7 +1751,7 @@ window.IBCS_UNITS['B3'] = {
           "commandTerm": "Outline",
           "marks": 2,
           "prompt": "In an airline booking system, a `Flight` object contains a list of `Passenger` objects (`self.passengers = []`). **Outline** the relationship between the `Passenger` and `Flight` classes.",
-          "hint": "Directly inspired by IB Specimen Paper 2 HL Q9(b)! Name Aggregation AND explain the independent lifecycle of `Passenger`.",
+          "hint": "Identify the exact UML object relationship that fits this scenario and explain what happens to the contained objects' lifecycles if the container is deleted.",
           "rubric": [
             "1 mark: Identifies the relationship as **aggregation** (a weak 'has-a' / whole–part relationship where a `Flight` aggregates multiple `Passenger` objects).",
             "1 mark: Explains lifecycle independence—`Passenger` objects can exist independently of a specific `Flight` (e.g., if a flight is cancelled/deleted, the passenger still exists and can book another flight)."
@@ -1831,20 +1831,20 @@ window.IBCS_UNITS['B3'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "Singleton Pattern — Problem & Mechanism",
-            "back": "Prevents conflicting duplicate instances (e.g., loggers, config, DB pools) by hiding construction behind a single cached class instance (`_instance`)."
+            "front": "Singleton Pattern",
+            "back": "**Pros:** Guarantees one shared global instance (e.g., config/logger). **Cons:** Introduces global state that complicates unit testing."
           },
           {
-            "front": "Factory Pattern — Problem & Benefit",
-            "back": "Decouples callers from concrete `Class(...)` instantiation so adding new subclasses only updates the central factory, not dozens of caller files."
+            "front": "Factory Pattern",
+            "back": "**Pros:** Centralizes object creation and decouples callers from concrete classes. **Cons:** Adds extra indirection classes for simple builds."
           },
           {
-            "front": "Observer Pattern — Problem & Benefit",
-            "back": "Replaces wasteful polling with automatic one-to-many push notifications (`subscribe()`, `unsubscribe()`, `notify()`) to loosely coupled listeners."
+            "front": "Observer Pattern",
+            "back": "**Pros:** Loose one-to-many pub/sub coupling for live updates. **Cons:** Uncontrolled notification chains can cause memory leaks or cascading updates."
           },
           {
-            "front": "Key Trade-Off of Singleton",
-            "back": "Acts like controlled global state, which can make parallel unit tests interfere with each other and requires thread-safety locks in multi-threaded apps."
+            "front": "Design Pattern",
+            "back": "A proven, reusable architectural template for solving a recurring object-oriented design problem cleanly."
           }
         ],
         "sortIt": {

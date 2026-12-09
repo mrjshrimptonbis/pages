@@ -8,6 +8,16 @@
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  function fmt(str) {
+    if (window.SHRIMPY_WIDGETS && typeof window.SHRIMPY_WIDGETS.formatInlineText === "function") {
+      return window.SHRIMPY_WIDGETS.formatInlineText(str);
+    }
+    return esc(str)
+      .replace(/`([^`\n]+)`/g, '<code class="inline-code">$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong class="cmd-bold">$1</strong>')
+      .replace(/\r?\n/g, "<br/>");
+  }
+
   function loadState() {
     try {
       const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
@@ -336,7 +346,7 @@
                 </div>
               </div>
               <pre class="code-compare-pre">${esc(initialCode)}</pre>
-              ${item.note ? `<div class="code-compare-note">${esc(item.note)}</div>` : ""}
+              ${item.note ? `<div class="code-compare-note">${fmt(item.note)}</div>` : ""}
             </div>`;
         }).join("")}
       </div>` : "";
@@ -344,22 +354,22 @@
     panel.innerHTML = `
       <div class="explainer-section">
         <div class="explainer-label">&#129424; Shrimpy's Plain-English Intuition</div>
-        <div class="intuition-box">${esc(ex.intuition)}</div>
+        <div class="intuition-box">${fmt(ex.intuition)}</div>
       </div>
       ${codeCompareHtml}
       <div class="explainer-section">
         <div class="explainer-label">&#128204; Key Syllabus Takeaways</div>
         <ul style="margin:0;padding-left:17px;font-size:13px;color:var(--text-muted);">
-          ${(ex.keyPoints || []).map(k => `<li style="margin-bottom:6px;">${esc(k)}</li>`).join("")}
+          ${(ex.keyPoints || []).map(k => `<li style="margin-bottom:6px;">${fmt(k)}</li>`).join("")}
         </ul>
       </div>
       <div class="explainer-section">
         <div class="explainer-label">&#9888; IB Examiner Tip</div>
-        <div class="exam-tip-box">${esc(ex.examTip)}</div>
+        <div class="exam-tip-box">${fmt(ex.examTip)}</div>
       </div>
       <div class="explainer-section">
         <div class="explainer-label">&#128218; Essential Vocabulary</div>
-        ${(ex.vocab || []).map(v => `<div class="vocab-card"><div class="vocab-term">${esc(v.term)}</div><div class="vocab-def">${esc(v.def)}</div></div>`).join("")}
+        ${(ex.vocab || []).map(v => `<div class="vocab-card"><div class="vocab-term">${esc(v.term)}</div><div class="vocab-def">${fmt(v.def)}</div></div>`).join("")}
       </div>`;
 
     panel.querySelectorAll(".code-compare-card").forEach(card => {
@@ -472,7 +482,7 @@
             ${(topic.experiments || []).map((ex, i) => `
               <li class="experiment-item ${p.exp.includes(i) ? "checked" : ""}" data-exi="${i}">
                 <input type="checkbox" ${p.exp.includes(i) ? "checked" : ""}/>
-                <span>${esc(ex)}</span>
+                <span>${fmt(ex)}</span>
               </li>`).join("")}
           </ul>
         </div>`;

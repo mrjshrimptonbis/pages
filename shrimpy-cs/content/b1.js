@@ -65,24 +65,24 @@ window.IBCS_UNITS['B1'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "Problem Statement vs. Evaluation Criteria",
-            "back": "The problem statement defines what real-world issue needs solving; evaluation criteria define measurable conditions proving the solution works."
+            "front": "Problem Specification",
+            "back": "A structured blueprint defining a problem's goals, inputs, outputs, constraints, and evaluation criteria before coding begins."
+          },
+          {
+            "front": "Problem Statement",
+            "back": "A concise description of the core issue, target users, and intended outcome of the system."
           },
           {
             "front": "Constraints & Limitations",
-            "back": "Boundaries such as deadlines, budgets, RAM/storage limits, network reliability, or privacy policies that restrict design options."
+            "back": "Hard boundaries such as budget, hardware limits, deadlines, or privacy rules that the solution must obey."
           },
           {
-            "front": "Input Specification",
-            "back": "Specifies allowed data types, formats, and valid boundary values (such as positive numbers or valid IDs) entering the system."
+            "front": "Inputs & Outputs",
+            "back": "The exact data entering a system and the expected results or actions the system produces."
           },
           {
-            "front": "Output Specification",
-            "back": "Specifies the exact format, content, and structure of information returned or displayed by the system."
-          },
-          {
-            "front": "Measurable Evaluation Criterion",
-            "back": "A testable check with clear numbers or conditions—for example, 'completes lookup in <= 1.5s' rather than 'fast'."
+            "front": "Evaluation Criteria",
+            "back": "Objective, measurable pass/fail metrics used to verify whether the finished solution meets its goals."
           }
         ],
         "sortIt": {
@@ -261,19 +261,19 @@ window.IBCS_UNITS['B1'] = {
         "flashcards": [
           {
             "front": "Decomposition",
-            "back": "Splitting a complex problem into smaller, manageable sub-problems so each part can be tackled more easily."
-          },
-          {
-            "front": "Pattern Recognition",
-            "back": "Spotting similarities, shared rules, or recurring trends across problems or data sets."
+            "back": "Breaking a complex problem into smaller, manageable sub-problems that can be solved and tested independently."
           },
           {
             "front": "Abstraction",
-            "back": "Filtering out irrelevant detail to highlight essential features relevant to solving the problem."
+            "back": "Filtering out unnecessary detail to focus only on the essential features relevant to solving a problem."
+          },
+          {
+            "front": "Pattern Recognition",
+            "back": "Identifying recurring similarities, trends, or structures across data or sub-problems so solutions can be reused."
           },
           {
             "front": "Algorithmic Design",
-            "back": "Creating a clear, ordered step-by-step sequence of instructions or rules to reach a solution."
+            "back": "Creating a clear, finite, step-by-step sequence of unambiguous instructions to solve a problem."
           }
         ],
         "cloze": {
@@ -449,20 +449,20 @@ window.IBCS_UNITS['B1'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "Does computational thinking require programming?",
-            "back": "No. Computational thinking is a problem-solving toolkit that can be applied before or without coding across many CS areas."
+            "front": "Computational Thinking (CT)",
+            "back": "A language-independent problem-solving methodology applied before and beyond programming across all CS domains."
           },
           {
-            "front": "CT in Network Security",
-            "back": "Abstracting relevant log/traffic fields and recognizing recurring or anomalous patterns to spot suspicious activity."
+            "front": "CT in Networks",
+            "back": "Uses **abstraction** (layered protocols like TCP/IP) and **algorithmic design** (routing paths) to move data reliably."
           },
           {
-            "front": "CT in Database Design",
-            "back": "Decomposing data into separate entities/tables and abstracting essential attributes to reduce redundancy and inconsistency."
+            "front": "CT in Databases",
+            "back": "Uses **decomposition** (normalizing entities into tables) and **pattern recognition** (indexing repeated queries) for fast integrity."
           },
           {
-            "front": "CT in Data Analysis & Machine Learning",
-            "back": "Abstracting relevant features, recognizing patterns or trends in data, and defining repeatable processing and evaluation steps."
+            "front": "CT in Software Engineering",
+            "back": "Uses **decomposition** (modular architecture) and **abstraction** (clean APIs) so teams can build and maintain large systems."
           }
         ],
         "sortIt": {
@@ -627,24 +627,34 @@ window.IBCS_UNITS['B1'] = {
       "practice": {
         "flashcards": [
           {
-            "front": "Rounded oval / pill terminator shape (e.g., [ Start ] or [ End ])",
-            "back": "Start / End symbol — marks the entry point where an algorithm begins or the termination point where it finishes."
+            "shape": "terminator",
+            "front": "Terminator Symbol",
+            "back": "Rounded oval/pill marking the **Start** or **End** point of a flowchart."
           },
           {
-            "front": "Rectangular box shape (e.g., [ total = total + x ])",
-            "back": "Process / Operation symbol — represents a calculation, assignment, or data operation that updates state."
+            "shape": "process",
+            "front": "Process Symbol",
+            "back": "Rectangle representing an internal computation, assignment, or state update (e.g., `count = count + 1`)."
           },
           {
-            "front": "Diamond shape with branching paths (e.g., < x >= 50? > with Yes/True & No/False arrows)",
-            "back": "Decision symbol — tests a condition and routes flow along alternative branches depending on True or False."
+            "shape": "decision",
+            "front": "Decision Symbol",
+            "back": "Diamond representing a Boolean condition with labeled **True** and **False** outgoing branches."
           },
           {
-            "front": "Slanted parallelogram shape (e.g., / Read score / or / Print total /)",
-            "back": "Input / Output symbol — represents reading data into the algorithm or outputting/displaying results."
+            "shape": "io",
+            "front": "Input / Output Symbol",
+            "back": "Parallelogram representing data entering the system (`Input`) or results displayed to the user (`Output`)."
           },
           {
-            "front": "Small circular or labeled link symbol (e.g., ( A ) joining distant or split paths)",
-            "back": "Connector symbol — joins flow paths cleanly without crossing flowlines or drawing long tangled arrows."
+            "shape": "connector",
+            "front": "Connector Symbol",
+            "back": "Small labeled circle that joins converging branches or links split sections cleanly without crossing flowlines."
+          },
+          {
+            "shape": "flowline",
+            "front": "Flowline",
+            "back": "Directed arrow showing the exact order of execution between flowchart symbols."
           }
         ],
         "sequencer": {
@@ -738,7 +748,7 @@ window.IBCS_UNITS['B1'] = {
           "commandTerm": "Trace",
           "marks": 3,
           "prompt": "**Trace** the variable `balance` and `step` across the loop below, showing their values after each iteration and the final output:\n\n```python\nbalance = 50\nfor step in [1, 2, 3]:\n    if step == 2:\n        balance = balance + 25\n    else:\n        balance = balance - 10\nprint(balance)\n```",
-          "hint": "Show each iteration (`step = 1`, `2`, `3`) clearly and state the final printed value (`55`).",
+          "hint": "Track `step`, the branch condition, and the running total on every iteration from start to termination, then state the final output value.",
           "rubric": [
             "Accurately traces `step = 1` (`balance` = 40) and `step = 2` (`balance` = 65).",
             "Accurately traces `step = 3` (`balance` = 55) and states the final printed output `55`."

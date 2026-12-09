@@ -44,3 +44,9 @@ This file lives inside the `shrimpy-cs/` project folder so every future mileston
   2. Content file in batches of 4–6 topics
   3. Simulations in batches of 4–5 interactive labs
   4. Games Arcade + `index.html` plug-in + syntax check + milestone zip
+
+## v4.7 Release Notes
+- **Inline Markdown Rendering Engine (`engine/widgets.js`, `engine/app.js`):** Exposed `SHRIMPY_WIDGETS.formatInlineText` and `SHRIMPY_WIDGETS.formatRichText`, wired `fmt()` in `engine/app.js`, and routed Explainer (`intuition`, `keyPoints`, `examTip`, `vocab.def`, `codeCompare.note`), Lab Experiments, all Practice widgets (Flashcards, Cloze, Sequencer, Sort-It, Mythbuster, Matcher, Quick Q&A), Python Lab challenges, and Exam Suite MCQ/rubric text through inline markdown formatting so `` `code` `` and `**bold**` render cleanly everywhere.
+- **Zero-Leak Exam Hints & Placeholders (`engine/widgets.js`, `content/b1.js`, `content/b3.js`, `content/a4.js`):** Removed the `${q.expected}` numeric answer leak from `auto_number` input placeholders and scrubbed answer-leaking hints (`B1.1.4-Q3`, `B3.1.5-Q3`, `B3.2.1-Q3`, `B3.2.4-Q2`, `A4.3.3-Q2`, `A4.3.5-Q2`) so hints guide reasoning without giving away exact answers.
+- **Flashcard Overhaul & Visual Flowchart Symbols (`engine/widgets.js`, `content/a4.js`, `content/b1.js`, `content/b3.js`):** Streamlined flashcards across all 31 topics in Units A4, B1, and B3 into crisp **Keyword → 1-sentence Definition** or **Concept → Pros & Cons** pairs, and added inline SVG flowchart symbol illustrations (`FLOWCHART_SHAPES`) to `B1.1.4` flashcards.
+- **Collision-Free Top-Down Flowchart Lab (`sims/sims-b1.js`):** Rebuilt `B1.1.4` with top-down SVG layouts (**Pass Count Loop** `660×584` with central spine, right branch column, and dedicated left loop-back gutter tracing `[45, 72, 60]`; **Discount Branch** `620×510` with Start/End terminators, Connector B, and interactive `total = 75` vs. `total = 40` input toggle) synced to a **Live Trace Table**.
