@@ -8,8 +8,56 @@
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  function formatInlineText(text) {
+    // Split by inline code (`...`) first so code contents aren't mangled by bold or newline rules
+    const parts = String(text == null ? "" : text).split(/(`[^`\n]+`)/g);
+    return parts.map(part => {
+      if (part.startsWith("`") && part.endsWith("`") && part.length >= 2) {
+        return '<code class="inline-code">' + esc(part.slice(1, -1)) + '</code>';
+      }
+      // Escape HTML, format **bold**, and convert newlines to <br/>
+      return esc(part)
+        .replace(/\*\*([^*]+)\*\*/g, '<strong class="cmd-bold">$1</strong>')
+        .replace(/\r?\n/g, "<br/>");
+    }).join("");
+  }
+
+  function formatRichText(text) {
+    if (text == null) return "";
+    const raw = String(text);
+    // Match fenced code blocks (triple backticks with optional language)
+    const fenceRegex = /```([a-zA-Z0-9_-]*)\s*\n?([\s\S]*?)```/g;
+    let out = "";
+    let lastIdx = 0;
+    let match;
+
+    while ((match = fenceRegex.exec(raw)) !== null) {
+      if (match.index > lastIdx) {
+        out += '<div class="rich-prose">' + formatInlineText(raw.slice(lastIdx, match.index)) + "</div>";
+      }
+      const lang = (match[1] || "code").toLowerCase();
+      const body = match[2].replace(/\n$/, "");
+      const isPy = lang === "py" || lang === "python";
+      const renderedCode = isPy ? highlightPython(body) : esc(body);
+      out += '<div class="exam-code-block">' +
+        '<div class="exam-code-header"><span>' + esc(isPy ? "Python" : lang.toUpperCase()) + '</span></div>' +
+        '<pre class="exam-code-pre"><code>' + renderedCode + '</code></pre>' +
+        '</div>';
+      lastIdx = fenceRegex.lastIndex;
+    }
+
+    if (lastIdx < raw.length) {
+      const tail = raw.slice(lastIdx);
+      if (tail.trim().length > 0) {
+        out += '<div class="rich-prose">' + formatInlineText(tail) + "</div>";
+      }
+    }
+
+    return out || formatInlineText(raw);
+  }
+
   function formatBoldPrompt(text) {
-    return esc(text).replace(/\*\*([^*]+)\*\*/g, '<strong style="color:var(--primary);text-decoration:underline;text-underline-offset:3px;">$1</strong>');
+    return formatRichText(text);
   }
 
   function highlightPython(code) {
@@ -415,7 +463,7 @@
             <button class="btn btn-primary" id="ex-sub" ${d.pick === null ? "disabled" : ""}>Check Answer</button>
             ${d.checked ? `<span style="font-weight:700;color:${d.pick === q.answerIndex ? "var(--success)" : "var(--danger)"};">${d.pick === q.answerIndex ? `Full marks! ${q.marks}/${q.marks}` : `0/${q.marks} — Review explanation below`}</span>` : ""}
           </div>
-          ${d.checked ? `<div class="intuition-box" style="margin-top:10px;"><strong>Examiner Note:</strong> ${esc(q.explanation)}</div>` : ""}`;
+          ${d.checked ? `<div class="intuition-box" style="margin-top:10px;"><strong>Examiner Note:</strong> ${formatRichText(q.explanation)}</div>` : ""}`;
         work.querySelectorAll("[data-ao]").forEach(b => b.onclick = () => { if (!d.checked) { d.pick = +b.dataset.ao; draw(); } });
         work.querySelector("#ex-sub").onclick = () => {
           d.checked = true;
@@ -439,7 +487,7 @@
             <button class="btn btn-primary" id="ex-msub" ${d.multi.size === 0 ? "disabled" : ""}>Check Selections</button>
             <button class="btn btn-secondary" id="ex-mrst">Clear</button>
           </div>
-          ${d.checked ? `<div class="intuition-box" style="margin-top:10px;"><strong>Examiner Note:</strong> ${esc(q.explanation)}</div>` : ""}`;
+          ${d.checked ? `<div class="intuition-box" style="margin-top:10px;"><strong>Examiner Note:</strong> ${formatRichText(q.explanation)}</div>` : ""}`;
         work.querySelectorAll("[data-am]").forEach(b => b.onclick = () => {
           if (d.checked) return;
           const oi = +b.dataset.am;
@@ -466,7 +514,7 @@
           ${d.checked ? `
             <div style="padding:11px 13px;border-radius:9px;background:${ok ? "var(--success-soft)" : "var(--danger-soft)"};border:1px solid ${ok ? "#86efac" : "#fca5a5"};font-size:13.5px;">
               <strong>${ok ? `&#9989; Correct! ${q.marks}/${q.marks} marks` : `&#10060; Expected ${q.expected}`}</strong>
-              <div style="margin-top:4px;"><strong>Worked Solution:</strong> ${esc(q.working)}</div>
+              <div style="margin-top:4px;"><strong>Worked Solution:</strong> ${formatRichText(q.working)}</div>
             </div>` : ""}`;
         const inp = work.querySelector("#ex-num");
         inp.oninput = e => { d.numVal = e.target.value; };
@@ -485,7 +533,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <button class="btn btn-secondary" id="ex-hint">${d.showRubric ? "Hide" : "Reveal"} Markscheme &amp; Self-Mark</button>
             <button class="btn btn-secondary" id="ex-mod">${d.showModel ? "Hide" : "Show"} Model Answer</button>
-            <span class="muted-sm" style="margin-left:auto;">Tip: ${esc(q.hint || "Match your points directly to the rubric!")}</span>
+            <span class="muted-sm" style="margin-left:auto;">Tip: ${formatRichText(q.hint || "Match your points directly to the rubric!")}</span>
           </div>
           ${d.showRubric ? `
             <div class="rubric-box">
@@ -502,7 +550,7 @@
             </div>` : ""}
           ${d.showModel ? `
             <div class="intuition-box" style="margin-top:12px;">
-              <strong>&#127775; High-Scoring Model Answer:</strong><br/>${esc(q.modelAnswer)}
+              <strong>&#127775; High-Scoring Model Answer:</strong><div style="margin-top:6px;">${formatRichText(q.modelAnswer)}</div>
             </div>` : ""}`;
         work.querySelector("#ex-txt").oninput = e => { d.text = e.target.value; };
         work.querySelector("#ex-hint").onclick = () => { d.showRubric = !d.showRubric; draw(); };

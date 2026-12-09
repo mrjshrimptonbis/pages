@@ -796,3 +796,31 @@ body.projector-mode .main-stage { padding: 28px 44px; font-size: 1.06rem; }
   .sidebar.open { transform: translateX(0); }
   .match-grid, .arcade-console-grid { grid-template-columns: 1fr; }
 }
+
+
+/* RICH EXAM & CODE FORMATTING */
+.rich-prose { line-height: 1.6; }
+.rich-prose + .exam-code-block, .exam-code-block + .rich-prose { margin-top: 10px; }
+.cmd-bold { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+.inline-code {
+  font-family: var(--font-mono); font-size: 0.9em;
+  background: rgba(15, 23, 42, 0.07); color: #0f172a;
+  padding: 1px 5px; border-radius: 5px; border: 1px solid rgba(15, 23, 42, 0.12);
+}
+.exam-code-block {
+  background: #0f172a; color: #e2e8f0; border-radius: 9px;
+  overflow: hidden; margin: 8px 0; border: 1px solid #1e293b;
+}
+.exam-code-header {
+  background: #1e293b; color: #94a3b8; font-family: var(--font-mono);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
+  padding: 5px 12px; text-transform: uppercase;
+}
+.exam-code-pre {
+  margin: 0; padding: 12px 14px; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.55;
+  white-space: pre; tab-size: 4;
+}
+.intuition-box .inline-code, .rubric-box .inline-code {
+  background: rgba(255, 255, 255, 0.7); color: #0f172a;
+}
